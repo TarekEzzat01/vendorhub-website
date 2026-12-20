@@ -8,7 +8,7 @@
 <meta name="description" content="خطّط واطرح وتعاقد وأحكم إدارة كل ريال من الإنفاق عبر منصة واحدة. أكثر من 7,000 مورد مؤهل، واستضافة داخل المملكة، وشهادات ISO.">
 <meta name="theme-color" content="#06152b">
 <meta property="og:title" content="ڤيندور هب · أدِر مشترياتك على منصة سعودية واحدة">
-<meta property="og:description" content="التخطيط والموردون وطلبات الشراء والمنافسات والعقود والتقارير. كلها مترابطة، ومستضافة داخل المملكة.">
+<meta property="og:description" content="التخطيط والموردون وطلبات الشراء والمنافسات والعقود والتقارير. كلها مترابطة ومستضافة داخل المملكة.">
 <meta property="og:type" content="website">
 <link rel="icon" href="{{P}}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="../">
@@ -39,10 +39,10 @@
       <a href="#requests">الموافقات</a>
       <a href="#platform">الوحدات</a>
       <a href="#roles">الأدوار</a>
-      <a href="#engage">نماذج الخدمة</a>
+      <a href="#faq">الأسئلة الشائعة</a>
     </nav>
     <div class="nav-end">
-      <a class="lang-link" href="../" lang="en" hreflang="en">English</a>
+      <div class="lang-switch" role="group" aria-label="اللغة"><span class="on" aria-current="true">عربي</span><a href="../" lang="en" hreflang="en">EN</a></div>
       <button class="icon-btn theme-btn" type="button" aria-label="التبديل بين الوضع الفاتح والداكن">{{i:sun|sun}}{{i:moon|moon}}</button>
       <a class="nav-signin" href="https://app.vendorhub.sa/login">تسجيل الدخول</a>
       <a class="btn btn-primary" href="https://vendorhub.sa/demo/">احجز عرضًا</a>
@@ -56,7 +56,7 @@
   <a href="#requests">الموافقات</a>
   <a href="#platform">الوحدات</a>
   <a href="#roles">الأدوار</a>
-  <a href="#engage">نماذج الخدمة</a>
+  <a href="#faq">الأسئلة الشائعة</a>
   <a href="../" lang="en" hreflang="en">English</a>
   <a href="https://app.vendorhub.sa/login">تسجيل الدخول</a>
   <a class="btn btn-primary" href="https://vendorhub.sa/demo/">احجز عرضًا</a>
@@ -68,11 +68,11 @@
 <section class="hero" id="top">
   <div class="wrap" data-enter>
     <p class="hero-pre">اعثر على موردين مؤهلين. وتحكّم في كل ريال.</p>
-    <h1>أدِر <span class="typed" data-words="خططك,مورديك,منافساتك,عقودك,إنفاقك">خططك</span> <br>على <span class="yellow">منصة سعودية واحدة.</span></h1>
-    <p class="hero-sub">التخطيط والموردون وطلبات الشراء والمنافسات والعقود والتقارير. كلها مترابطة، ومستضافة داخل المملكة.</p>
+    <h1>أدِر <span class="flip" data-words="خططك,مورديك,منافساتك,عقودك,إنفاقك">خططك</span> <br>على <span class="yellow">منصة سعودية موحّدة.</span></h1>
+    <p class="hero-sub">التخطيط والموردون وطلبات الشراء والمنافسات والعقود والتقارير. كلها مترابطة ومستضافة داخل المملكة.</p>
     <div class="cta-pill">
       <span class="stores" aria-hidden="true"><span class="tile c-mint">{{i:users}}</span></span>
-      <span class="cta-txt"><b>أكثر من 7,000 مورد مؤهل</b><small>جاهزون من اليوم الأول</small></span>
+      <span class="cta-txt"><b class="tw" data-words="أكثر من 7,000 مورد مؤهل|وحدة التخطيط والميزانية|منافسات بتقييم اللجان|طلبات شراء حسب مصفوفة الصلاحيات|عقود بمتابعة المحتوى المحلي|كورتكس يكتب نطاق العمل">أكثر من 7,000 مورد مؤهل</b></span>
       <a class="btn btn-primary" href="https://vendorhub.sa/demo/">احجز عرضًا {{i:arrow-right|arrow}}</a>
     </div>
     <div class="hero-links">
@@ -81,50 +81,43 @@
     </div>
 
     <div class="stage" aria-hidden="true">
+      <div class="stage-label">{{i:plug}}<b>تتكامل مع SAP وOracle وOdoo والأدوات التي يستخدمها فريقك</b></div>
       <div class="orbit">
         <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
         <svg class="spokes" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible" id="spokes"></svg>
         <div class="core">{{MARK}}</div>
-        <div class="node gl c-mint" style="--x:-160px;--y:-34px;--d:-.4s">{{i:wallet}}</div>
-        <div class="node gl c-sky" style="--x:160px;--y:-34px;--d:-1.2s">{{i:users}}</div>
-        <div class="node gl c-orange" style="--x:-104px;--y:66px;--d:-2s">{{i:file-text}}</div>
-        <div class="node gl c-pink" style="--x:110px;--y:66px;--d:-2.6s">{{i:scale}}</div>
-        <div class="node" style="--x:-290px;--y:-30px;--d:-3.1s"><img src="{{P}}assets/icons/sap.svg" alt=""></div>
-        <div class="node" style="--x:290px;--y:-30px;--d:-.9s"><img src="{{P}}assets/icons/oracle.svg" alt=""></div>
-        <div class="node gl c-lime" style="--x:-236px;--y:92px;--d:-1.7s">{{i:file-pen-line}}</div>
-        <div class="node gl c-sun" style="--x:236px;--y:92px;--d:-3.6s">{{i:chart-column}}</div>
-        <div class="node gl c-cyan" style="--x:-130px;--y:-128px;--d:-2.2s">{{i:landmark}}</div>
-        <div class="node gl c-coral" style="--x:132px;--y:-128px;--d:-.2s">{{i:shield-check}}</div>
-        <div class="node far" style="--x:-440px;--y:40px;--d:-1.4s"><img src="{{P}}assets/icons/odoo.svg" alt=""></div>
-        <div class="node far gl c-sky" style="--x:440px;--y:40px;--d:-2.9s">{{i:sparkles}}</div>
-        <div class="node far txt" style="--x:-372px;--y:-112px;--d:-3.3s">اعتماد</div>
-        <div class="node far txt" style="--x:372px;--y:-112px;--d:-.6s">ERP</div>
+        <div class="node" style="--x:-160px;--y:-34px;--d:-.4s"><img src="{{P}}assets/icons/sap.svg" alt=""></div>
+        <div class="node" style="--x:160px;--y:-34px;--d:-1.2s"><img src="{{P}}assets/icons/oracle.svg" alt=""></div>
+        <div class="node" style="--x:-104px;--y:66px;--d:-2s"><img src="{{P}}assets/icons/odoo.svg" alt=""></div>
+        <div class="node" style="--x:110px;--y:66px;--d:-2.6s"><img src="{{P}}assets/icons/sage.svg" alt=""></div>
+        <div class="node" style="--x:-290px;--y:-30px;--d:-3.1s"><img src="{{P}}assets/icons/excel.svg" alt=""></div>
+        <div class="node" style="--x:290px;--y:-30px;--d:-.9s"><img src="{{P}}assets/icons/outlook.svg" alt=""></div>
+        <div class="node" style="--x:-236px;--y:92px;--d:-1.7s"><img src="{{P}}assets/icons/teams.svg" alt=""></div>
+        <div class="node" style="--x:236px;--y:92px;--d:-3.6s"><img src="{{P}}assets/icons/powerbi.svg" alt=""></div>
+        <div class="node txt" style="--x:-130px;--y:-128px;--d:-2.2s">ETIMAD</div>
+        <div class="node gl c-sky" style="--x:132px;--y:-128px;--d:-.2s">{{i:plug}}</div>
+        <div class="node far gl c-mint" style="--x:-440px;--y:40px;--d:-1.4s">{{i:wallet}}</div>
+        <div class="node far gl c-pink" style="--x:440px;--y:40px;--d:-2.9s">{{i:scale}}</div>
+        <div class="node far gl c-orange" style="--x:-372px;--y:-112px;--d:-3.3s">{{i:file-text}}</div>
+        <div class="node far gl c-lime" style="--x:372px;--y:-112px;--d:-.6s">{{i:file-pen-line}}</div>
       </div>
       <div class="float-card f1"><span class="tile c-sky">{{i:users}}</span><span><b>42 موردًا مؤهلًا ردّوا</b><small>على طلب إبداء اهتمام واحد · خلال 3 ساعات</small></span></div>
       <div class="float-card f2"><span class="tile c-lime">{{i:piggy-bank}}</span><span><b>وفر <bdi dir="ltr">20–30%</bdi></b><small>من خلال طرح تنافسي وشفاف</small></span></div>
-      <div class="float-card f3"><span class="tile c-mint">{{i:shield-check}}</span><span><b>الطلب PR-0418 أُحيل للجنة</b><small>أكثر من 5 ملايين ريال · موثّق</small></span></div>
     </div>
 
     <div class="badges">
-      <span class="badge"><span class="logos"><span class="gl c-mint">{{i:badge-check}}</span></span><span><small>شهادات</small><b dir="ltr">ISO 27001 · 22301 · 9001</b></span></span>
-      <span class="badge"><span class="logos"><span class="gl c-lime">{{i:map-pin}}</span></span><span><small>الاستضافة</small><b>داخل المملكة</b></span></span>
-      <span class="badge"><span class="logos"><span><img src="{{P}}assets/icons/sap.svg" alt=""></span><span><img src="{{P}}assets/icons/odoo.svg" alt=""></span></span><span><small>تتكامل مع</small><b dir="ltr">SAP · Oracle · Odoo</b></span></span>
+      <span class="badge"><span class="seals"><svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><circle class="in" cx="24" cy="24" r="18"/><text x="24" y="21.5">ISO</text><text class="n" x="24" y="31">27001</text></svg><svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><circle class="in" cx="24" cy="24" r="18"/><text x="24" y="21.5">ISO</text><text class="n" x="24" y="31">22301</text></svg><svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><circle class="in" cx="24" cy="24" r="18"/><text x="24" y="21.5">ISO</text><text class="n" x="24" y="31">9001</text></svg></span><span><small>شهادات</small><b dir="ltr">ISO 27001 · 22301 · 9001</b></span></span>
+      <span class="badge"><span class="flag"><img src="{{P}}assets/icons/sa-flag.svg" alt=""></span><span><small>الاستضافة</small><b>داخل المملكة</b></span></span>
+      <span class="badge"><span class="logos"><span><img src="{{P}}assets/icons/sap.svg" alt=""></span><span><img src="{{P}}assets/icons/oracle.svg" alt=""></span><span><img src="{{P}}assets/icons/odoo.svg" alt=""></span></span><span><small>تتكامل مع</small><b>أنظمة ERP الرئيسية</b></span></span>
     </div>
   </div>
 </section>
 
 <!-- MARQUEE -->
-<section class="marquee-sec" aria-label="العملاء وشبكة الموردين">
-  <div class="wrap marquee-head">
-    <p>موضع ثقة جهات رائدة في القطاعين الحكومي والخاص. <b>أكثر من 7,000 مورد مؤهل</b> و<b>أكثر من 3,000 عملية مشتريات</b> خلال 2026.</p>
-    <button class="pause-btn" type="button" aria-pressed="false">{{i:pause|pause}}{{i:play|play}}<span class="lbl">إيقاف</span></button>
-  </div>
-  <div class="marquee" aria-hidden="true">
-    <div class="track" id="shops"></div>
-  </div>
-  <div class="marquee rev" aria-hidden="true">
-    <div class="track" id="miniads"></div>
-  </div>
+<section class="marquee-sec" aria-label="العملاء">
+  <div class="wrap marquee-head"><h2 class="trusted-h">موضع ثقة</h2></div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="shops"></div></div>
+  <div class="marquee rev" aria-hidden="true"><div class="track" id="miniads"></div></div>
 </section>
 
 <!-- VENDORS -->
@@ -155,10 +148,10 @@
           <div class="who"><span class="av">07</span><div><b>المورد 07</b><small>مقاولات · الرياض · مسجل في اعتماد</small></div></div>
           <span class="watch-btn">في القائمة المختصرة</span>
         </div>
-        <div class="ads">
-          <article class="ad"><div class="tags"><span class="tag">موثّق</span><span class="tag">سجل تجاري</span></div><div class="cr b">{{i:file-check}}<span class="hook">السجل التجاري · ساري</span></div><span class="save">{{i:eye}} عرض</span></article>
-          <article class="ad"><div class="tags"><span class="tag hot">موثّق</span><span class="tag">الزكاة</span></div><div class="cr e">{{i:landmark}}<span class="hook">شهادة الزكاة · سارية</span></div><span class="save">{{i:eye}} عرض</span></article>
-          <article class="ad"><div class="tags"><span class="tag">2025</span><span class="tag">مالية</span></div><div class="cr d">{{i:chart-column}}<span class="hook">القوائم المالية · سارية</span></div><span class="save">{{i:eye}} عرض</span></article>
+        <div class="docs">
+          <article class="doc" style="--c:var(--sky)"><div class="doc-top"><span class="tile c-sky">{{i:file-check}}</span><span class="ok">{{i:check}} موثّق</span></div><b>السجل التجاري</b><small dir="ltr">CR 1010 •••• 42</small><div class="scan" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="valid"><span>ساري حتى</span><b>مارس 2027</b></div><div class="life" aria-hidden="true"><i style="--v:72"></i></div></article>
+          <article class="doc" style="--c:var(--lime)"><div class="doc-top"><span class="tile c-lime">{{i:landmark}}</span><span class="ok">{{i:check}} موثّق</span></div><b>شهادة الزكاة</b><small>هيئة الزكاة · 2026</small><div class="scan" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="valid"><span>سارية حتى</span><b>أبريل 2027</b></div><div class="life" aria-hidden="true"><i style="--v:80"></i></div></article>
+          <article class="doc" style="--c:var(--orange)"><div class="doc-top"><span class="tile c-orange">{{i:chart-column}}</span><span class="ok">{{i:check}} موثّق</span></div><b>القوائم المالية</b><small>مدققة · السنة المالية 2025</small><div class="scan" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="valid"><span>التحديث القادم</span><b>2026</b></div><div class="life" aria-hidden="true"><i style="--v:58"></i></div></article>
         </div>
       </div>
       <aside class="lib-watch">
@@ -294,6 +287,15 @@
         <h3>{{i:file-text}} طلبات الشراء <small>هذا الأسبوع</small></h3>
         <span class="sample">بيانات توضيحية</span>
       </div>
+      <div class="matrix" aria-label="مصفوفة الصلاحيات، توضيحية">
+        <div class="mx" style="--c:var(--mint)"><span class="tile c-mint">{{i:file-text}}</span><div><b>رفع الطلب</b><small>أي إدارة</small></div></div>
+        <span class="mx-arrow">{{i:arrow-right}}</span>
+        <div class="mx" style="--c:var(--orange)"><span class="tile c-orange">{{i:building-2}}</span><div><b>مدير الإدارة</b><small>حتى 500 ألف ريال</small></div></div>
+        <span class="mx-arrow">{{i:arrow-right}}</span>
+        <div class="mx" style="--c:var(--sky)"><span class="tile c-sky">{{i:briefcase}}</span><div><b>مدير المشتريات</b><small>حتى 5 ملايين ريال</small></div></div>
+        <span class="mx-arrow">{{i:arrow-right}}</span>
+        <div class="mx" style="--c:var(--pink)"><span class="tile c-pink">{{i:users}}</span><div><b>لجنة المشتريات</b><small>أكثر من 5 ملايين ريال</small></div></div>
+      </div>
       <table class="tbl">
         <thead>
           <tr><th>الطلب</th><th class="num">القيمة</th><th class="num">بند الميزانية</th><th class="num">الموافقات</th><th class="ai-col">{{i:history}} الخطوة التالية</th></tr>
@@ -302,37 +304,37 @@
           <tr>
             <td class="c-set"><div class="adset"><span class="brand-tile gl c-mint">{{i:building-2}}</span><div><b>PR-0418 · أعمال مقاولات</b><small>المرافق</small></div></div></td>
             <td class="num" data-l="القيمة">6.2 مليون</td><td class="num" data-l="بند الميزانية">FM-04</td>
-            <td class="num" data-l="الموافقات"><span class="roas" style="--c:var(--sky);--v:66">2 من 3 <span class="meter"><i></i></span></span></td>
+            <td class="num" data-l="الموافقات"><span class="chain" style="--c:var(--sky)"><i class="d"></i><i class="d"></i><i class="n"></i><em>2/3</em></span></td>
             <td class="ai-col"><span class="decision" style="--c:var(--sky)">{{i:users}} اللجنة</span><span class="why">أكثر من 5 ملايين ريال، فتقرر لجنة المشتريات.</span></td>
           </tr>
           <tr>
             <td class="c-set"><div class="adset"><span class="brand-tile gl c-sky">{{i:laptop}}</span><div><b>PR-0421 · لابتوب لـ 40 موظفًا</b><small>التقنية</small></div></div></td>
             <td class="num" data-l="القيمة">280 ألف</td><td class="num" data-l="بند الميزانية">IT-02</td>
-            <td class="num" data-l="الموافقات"><span class="roas" style="--c:var(--lime);--v:100">2 من 2 <span class="meter"><i></i></span></span></td>
+            <td class="num" data-l="الموافقات"><span class="chain" style="--c:var(--lime)"><i class="d"></i><i class="d"></i><em>2/2</em></span></td>
             <td class="ai-col"><span class="decision" style="--c:var(--lime)">{{i:check}} معتمد</span><span class="why">ضمن صلاحية مدير الإدارة.</span></td>
           </tr>
           <tr>
             <td class="c-set"><div class="adset"><span class="brand-tile gl c-orange">{{i:hard-hat}}</span><div><b>PR-0423 · قطع غيار تكييف</b><small>المرافق</small></div></div></td>
             <td class="num" data-l="القيمة">95 ألف</td><td class="num" data-l="بند الميزانية">FM-07</td>
-            <td class="num" data-l="الموافقات"><span class="roas" style="--c:var(--mint);--v:50">1 من 2 <span class="meter"><i></i></span></span></td>
+            <td class="num" data-l="الموافقات"><span class="chain" style="--c:var(--mint)"><i class="d"></i><i class="n"></i><em>1/2</em></span></td>
             <td class="ai-col"><span class="decision" style="--c:var(--mint)">{{i:send}} إبداء اهتمام</span><span class="why">أُرسل لموردين محليين مؤهلين قبل الإعلان.</span></td>
           </tr>
           <tr>
             <td class="c-set"><div class="adset"><span class="brand-tile gl c-pink">{{i:briefcase}}</span><div><b>PR-0425 · استشارات قانونية</b><small>الشؤون القانونية</small></div></div></td>
             <td class="num" data-l="القيمة">420 ألف</td><td class="num" data-l="بند الميزانية">LG-01</td>
-            <td class="num" data-l="الموافقات"><span class="roas" style="--c:var(--orange);--v:33">1 من 3 <span class="meter"><i></i></span></span></td>
+            <td class="num" data-l="الموافقات"><span class="chain" style="--c:var(--orange)"><i class="d"></i><i class="n"></i><i></i><em>1/3</em></span></td>
             <td class="ai-col"><span class="decision" style="--c:var(--orange)">{{i:clock}} مدير الإدارة</span><span class="why">ينتظر منذ يومين. أُرسل تذكير صباح اليوم.</span></td>
           </tr>
           <tr>
             <td class="c-set"><div class="adset"><span class="brand-tile gl c-coral">{{i:megaphone}}</span><div><b>PR-0427 · قاعة فعالية</b><small>التسويق</small></div></div></td>
             <td class="num" data-l="القيمة">160 ألف</td><td class="num" data-l="بند الميزانية">لا يوجد</td>
-            <td class="num" data-l="الموافقات"><span class="roas" style="--c:var(--coral);--v:2">0 من 2 <span class="meter"><i></i></span></span></td>
+            <td class="num" data-l="الموافقات"><span class="chain" style="--c:var(--coral)"><i class="n"></i><i></i><em>0/2</em></span></td>
             <td class="ai-col"><span class="decision" style="--c:var(--coral)">{{i:triangle-alert}} يحتاج بند ميزانية</span><span class="why">لا يوجد بند ممول له في خطة 2026.</span></td>
           </tr>
           <tr>
             <td class="c-set"><div class="adset"><span class="brand-tile gl c-lime">{{i:package}}</span><div><b>PR-0430 · خدمات النظافة</b><small>المرافق</small></div></div></td>
             <td class="num" data-l="القيمة">1.1 مليون</td><td class="num" data-l="بند الميزانية">FM-02</td>
-            <td class="num" data-l="الموافقات"><span class="roas" style="--c:var(--lime);--v:100">3 من 3 <span class="meter"><i></i></span></span></td>
+            <td class="num" data-l="الموافقات"><span class="chain" style="--c:var(--lime)"><i class="d"></i><i class="d"></i><i class="d"></i><em>3/3</em></span></td>
             <td class="ai-col"><span class="decision" style="--c:var(--lime)">{{i:file-pen-line}} عقد</span><span class="why">رُسّي عبر المنافسة T-2026-108.</span></td>
           </tr>
         </tbody>
@@ -398,7 +400,7 @@
   <div class="wrap">
     <div class="head">
       <span class="eyebrow"><span class="dot"></span>ما بعد الوحدات</span>
-      <h2 class="h2">منتجان مكمّلان<br><span class="grad">وشبكة موردين تستجيب.</span></h2>
+      <h2 class="h2">اكتب أسرع. اسأل السوق.<br><span class="grad">واشترِ من موردين مؤهلين.</span></h2>
       <p class="lede">كورتكس يكتب الوثائق، والمتجر يفتح لك منتجات مورديك، وطلب إبداء اهتمام واحد يجلب ردودًا مؤهلة خلال ساعات.</p>
     </div>
     <div class="trio">
@@ -479,63 +481,6 @@
   </div>
 </section>
 
-<!-- ENGAGE -->
-<section class="section" id="engage">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow"><span class="dot"></span>نماذج الخدمة</span>
-      <h2 class="h2">ابدأ بالمنصة.<br><span class="grad">وأضف الخبراء عند الحاجة.</span></h2>
-      <p class="lede">كل نموذج يشمل الوحدات الست، والاستضافة داخل المملكة، ومسارات عمل مهيأة وفق سياساتك.</p>
-    </div>
-    <div class="plans">
-      <article class="panel plan spot">
-        <div class="ph"><h3><span class="tile c-cyan">{{i:layers}}</span>المنصة</h3><span class="flag" style="--c:var(--sky)">الأساس</span></div>
-        <p class="for">لفريق مشتريات يدير إجراءاته بنفسه.</p>
-        <div class="price q"><b>عرض سعر مخصص</b><span>لكل جهة</span></div>
-        <p class="trial">عرض مباشر على سيناريوهاتك</p>
-        <ul class="feat">
-          <li>{{i:check}}الوحدات الست، من الخطة السنوية حتى التقارير</li>
-          <li>{{i:check}}مسارات عمل وأنواع طلبات ومصفوفات صلاحيات وفق سياساتك</li>
-          <li>{{i:check}}أكثر من 7,000 مورد مؤهل من اليوم الأول</li>
-          <li>{{i:check}}استضافة داخل المملكة · ISO 27001 و22301 و9001</li>
-          <li>{{i:check}}أضف مستخدمين كلما انضمت فرق جديدة</li>
-        </ul>
-        <a class="btn btn-ghost" href="https://vendorhub.sa/demo/">احجز عرضًا {{i:arrow-right|arrow}}</a>
-      </article>
-      <article class="panel plan pop glow spot">
-        <div class="ph"><h3><span class="tile c-mint">{{i:handshake}}</span>المنصة والخبراء</h3><span class="flag" style="--c:var(--mint)">موصى به</span></div>
-        <p class="for">للجهات التي تريد خبراء مشتريات إلى جانبها.</p>
-        <div class="price q"><b>عرض سعر مخصص</b><span>لكل جهة</span></div>
-        <p class="trial">خدمات من صرح المشتريات</p>
-        <ul class="feat">
-          <li>{{i:check}}كل ما في المنصة</li>
-          <li>{{i:check}}التكامل مع SAP وOracle وOdoo وغيرها</li>
-          <li>{{i:check}}مدير حساب في الموقع أو عن بُعد</li>
-          <li>{{i:check}}استشارات المشتريات: الاستراتيجية والفئات والسياسات والحوكمة</li>
-        </ul>
-        <a class="btn btn-primary" href="https://vendorhub.sa/demo/">تواصل معنا {{i:arrow-right|arrow}}</a>
-      </article>
-      <article class="panel plan spot">
-        <div class="ph"><h3><span class="tile c-lime">{{i:users}}</span>العمليات المدارة</h3><span class="flag" style="--c:var(--lime)">خدمة كاملة</span></div>
-        <p class="for">للجهات التي ليس لديها فريق مشتريات كامل.</p>
-        <div class="price q"><b>عرض سعر مخصص</b><span>لكل جهة</span></div>
-        <p class="trial">خدمات من صرح المشتريات</p>
-        <ul class="feat">
-          <li>{{i:check}}كل ما في المنصة والخبراء</li>
-          <li>{{i:check}}العمليات المدارة للمشتريات من البداية للنهاية</li>
-          <li>{{i:check}}دعم تأهيل الموردين ودورة حياة العقود</li>
-          <li>{{i:check}}نموذج المركز السعودي لتشغيل المشتريات (SPOC)</li>
-        </ul>
-        <a class="btn btn-ghost" href="https://vendorhub.sa/demo/">تواصل معنا {{i:arrow-right|arrow}}</a>
-      </article>
-    </div>
-    <div class="price-foot">
-      <div class="panel"><div><span class="tile c-pink">{{i:sparkles}}</span><div><b>كورتكس · منتج مكمّل</b><small>يكتب نطاقات العمل وكراسات الشروط خلال دقائق.</small></div></div></div>
-      <div class="panel"><div><span class="tile c-orange">{{i:store}}</span><div><b>المتجر الإلكتروني · منتج مكمّل</b><small>مخصص لكل عميل، بمنتجات وخدمات الموردين المؤهلين.</small></div></div><a class="btn btn-ghost" href="https://vendorhub.sa/demo/">اسأل عنه</a></div>
-    </div>
-    <p class="fine center">تقدم صرح المشتريات، الشركة الأم لڤيندور هب، هذه الخدمات كخدمات إضافية مدفوعة.</p>
-  </div>
-</section>
 
 <!-- FAQ -->
 <section class="section" id="faq">
@@ -599,7 +544,6 @@
       </ul></div>
       <div><h4>الشركة</h4><ul>
         <li><a href="#companions">كورتكس والمتجر</a></li>
-        <li><a href="#engage">نماذج الخدمة</a></li>
         <li><a href="#faq">الأسئلة الشائعة</a></li>
         <li><a href="https://procurementhub.sa">صرح المشتريات</a></li>
       </ul></div>

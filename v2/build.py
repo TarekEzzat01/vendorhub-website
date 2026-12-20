@@ -43,6 +43,7 @@ for src, out, prefix in PAGES:
     names = set(re.findall(r"\{\{i:([a-z0-9-]+)(?:\|[^}]*)?\}\}", html))
     names |= set(re.findall(r'ic\("([a-z0-9-]+)"\)', JS))
     names |= set(re.findall(r'icon: "([a-z0-9-]+)"', JS))
+    names |= {n for n in re.findall(r'"([a-z0-9-]+)"', JS) if (UI / f"ui-{n}.svg").exists()}
     names |= {"menu", "x"}
     symbols, missing = [], []
     for n in sorted(names):

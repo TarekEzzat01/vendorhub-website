@@ -34,21 +34,37 @@
   $$("a", mm).forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && mm.classList.contains("open")) setMenu(false); });
 
-  /* hero: the procurement verb switches (Plan, Source, Tender, Contract, Govern) */
-  var typed = $(".typed");
-  if (typed && !reduce) {
-    var words = typed.getAttribute("data-words").split(","), wi = 0, ci = words[0].length, del = true;
+  /* hero: the procurement word flips in place (fixed width, no resizing) */
+  var flip = $(".flip");
+  if (flip) {
+    var fw = flip.getAttribute("data-words").split(",");
+    flip.innerHTML = fw.map(function (w, k) { return '<span class="' + (k ? "" : "on") + '"' + (k ? ' aria-hidden="true"' : "") + ">" + esc(w) + "</span>"; }).join("");
+    if (!reduce) {
+      var fi = 0, fs = $$("span", flip);
+      setInterval(function () {
+        var cur = fs[fi]; fi = (fi + 1) % fs.length; var nx = fs[fi];
+        cur.className = "out"; cur.setAttribute("aria-hidden", "true");
+        nx.className = "on"; nx.removeAttribute("aria-hidden");
+        setTimeout(function () { if (cur.className === "out") cur.className = ""; }, 700);
+      }, 2400);
+    }
+  }
+
+  /* hero pill: types one value driver at a time, erases, types the next */
+  $$(".tw").forEach(function (el) {
+    var ws = el.getAttribute("data-words").split("|");
+    if (reduce) return;
+    var wi2 = 0, c2 = ws[0].length, back = true;
     setTimeout(function tick() {
-      var w = words[wi];
-      if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
-      else { ci++; }
-      w = words[wi];
-      typed.textContent = w.slice(0, Math.max(ci, 0));
-      var wait = del ? 55 : 95;
-      if (!del && ci >= w.length) { del = true; wait = 2600; }
+      var w = ws[wi2];
+      if (back) { c2--; if (c2 <= 0) { back = false; wi2 = (wi2 + 1) % ws.length; } } else { c2++; }
+      w = ws[wi2];
+      el.textContent = w.slice(0, Math.max(c2, 0));
+      var wait = back ? 22 : 48;
+      if (!back && c2 >= w.length) { back = true; wait = 2200; }
       setTimeout(tick, wait);
     }, 2600);
-  }
+  });
 
   /* hero spokes with travelling pulses */
   var sp = $("#spokes");
@@ -63,21 +79,12 @@
     sp.innerHTML = out;
   }
 
-  /* marquee: client logos, then sample vendors from the network */
+  /* trusted by: client logos in two rows moving in opposite directions */
   var CLIENTS = ["gov-1-a", "gov-2-a", "gov-3-a", "gov-4-a", "pvt-1-a", "pvt-2-a", "pvt-3-a", "pvt-4-a", "pvt-5-a", "pvt-6-a", "pvt-7-a", "pvt-8-a", "pvt-9-a"];
-  var cl = CLIENTS.map(function (c) { return '<span class="shop logo"><img src="' + P + "assets/img/clients/" + c + '.png" alt=""></span>'; }).join("");
-  var shEl = $("#shops"); if (shEl) shEl.innerHTML = cl + cl;
-  var VENDORS = AR ? [
-    ["b", "building-2", "المورد 07", "مقاولات · الرياض", "62%"], ["e", "laptop", "المورد 12", "خدمات تقنية · جدة", "48%"], ["d", "truck", "المورد 21", "خدمات لوجستية · الدمام", "71%"],
-    ["c", "hard-hat", "المورد 03", "صيانة · الرياض", "66%"], ["a", "briefcase", "المورد 15", "استشارات · الرياض", "54%"], ["f", "package", "المورد 09", "توريدات · القصيم", "80%"]
-  ] : [
-    ["b", "building-2", "Vendor 07", "Contracting · Riyadh", "62%"], ["e", "laptop", "Vendor 12", "IT services · Jeddah", "48%"], ["d", "truck", "Vendor 21", "Logistics · Dammam", "71%"],
-    ["c", "hard-hat", "Vendor 03", "Maintenance · Riyadh", "66%"], ["a", "briefcase", "Vendor 15", "Consulting · Riyadh", "54%"], ["f", "package", "Vendor 09", "Supplies · Qassim", "80%"]
-  ];
-  var vd = VENDORS.map(function (v) {
-    return '<span class="mini-ad"><span class="thumb cr ' + v[0] + '">' + ic(v[1]) + "</span><span><b>" + esc(v[2]) + "</b><small>" + esc(v[3]) + '</small></span><span class="days">' + v[4] + "<small>" + T("local content", "محتوى محلي") + "</small></span></span>";
-  }).join("") + '<span class="shop more">' + T("+7,000 qualified vendors", "+7,000 مورد مؤهل") + "</span>";
-  var vdEl = $("#miniads"); if (vdEl) vdEl.innerHTML = vd + vd;
+  function row(list) { var h = list.map(function (c) { return '<span class="lg"><img src="' + P + "assets/img/clients/" + c + '.png" alt="" loading="lazy"></span>'; }).join(""); return h + h + h + h; }
+  var r1 = $("#shops"), r2 = $("#miniads");
+  if (r1) r1.innerHTML = row(CLIENTS.slice(0, 7));
+  if (r2) r2.innerHTML = row(CLIENTS.slice(7).concat(CLIENTS.slice(0, 1)));
   var ms = $(".marquee-sec"), pb = $(".pause-btn");
   if (pb) {
     pb.addEventListener("click", function () {
@@ -174,6 +181,9 @@
       guard: "Each role sees only its own departments.", dec: "Alert", time: "16:00",
       ask: "Average cycle in Facilities rose from 21 to 27 days. Open the report?", done: "Report opened." }
   ];
+  var TI = { plan: ["calendar", "wallet", "history"], vendors: ["file-check", "file-text", "badge-check"], requests: ["layers", "users", "check"], tenders: ["chart-column", "users", "file-pen-line"], contracts: ["layers", "refresh-cw", "map-pin"], bi: ["gauge", "wallet", "piggy-bank"] };
+  var KPI = AR ? { plan: ["wallet", "بنود ميزانية ممولة", "48"], vendors: ["users", "موردون مؤهلون", "+7,000"], requests: ["clock", "متوسط وقت الموافقة", "1.8 يوم"], tenders: ["scale", "منافسات قائمة", "18"], contracts: ["file-pen-line", "المحتوى المحلي", "41%"], bi: ["trending-up", "الوفر هذا العام", "24%"] }
+    : { plan: ["wallet", "Funded budget lines", "48"], vendors: ["users", "Qualified vendors", "7,000+"], requests: ["clock", "Average approval time", "1.8 days"], tenders: ["scale", "Active tenders", "18"], contracts: ["file-pen-line", "Local content", "41%"], bi: ["trending-up", "Savings this year", "24%"] };
   var DEC = { Route: T("Route", "توجيه"), Approve: T("Approve", "موافقة"), Alert: T("Alert", "تنبيه") };
   var list = $("#opList"), card = $("#opCard"), reads = $("#reads"), ask = $("#ask");
   function readPill(r) {
@@ -188,8 +198,9 @@
     });
     card.style.setProperty("--c", "var(--" + o.c + ")");
     card.innerHTML = '<div class="hd"><span class="tile c-' + o.c + '">' + ic(o.icon) + "</span><div><b>" + esc(o.name) + '</b><span class="live">' + o.when + "</span></div></div>" +
+      '<div class="op-kpi"><span class="tile c-' + o.c + '">' + ic(KPI[o.id][0]) + "</span><div><small>" + esc(KPI[o.id][1]) + "</small><b>" + esc(KPI[o.id][2]) + '</b></div><span class="sample">' + T("Sample", "توضيحي") + "</span></div>" +
       "<dl><div><dt>" + T("Its rule", "القاعدة") + "</dt><dd>" + esc(o.rule) + '</dd></div><div><dt>' + T("Inside", "بداخلها") + '</dt><dd class="tools">' +
-      o.tools.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</dd></div></dl>" +
+      o.tools.map(function (t, k) { return '<span class="tag ti">' + ic(TI[o.id][k]) + esc(t) + "</span>"; }).join("") + "</dd></div></dl>" +
       '<p class="guard" style="margin-top:12px">' + ic("shield-check") + "<span>" + T("Guardrail: ", "ضابط: ") + esc(o.guard) + "</span></p>";
     reads.innerHTML = "<small>" + T("Uses", "تستخدم") + "</small>" + o.reads.map(readPill).join("");
     $$("#decides .pill").forEach(function (p) { var on = p.getAttribute("data-d") === o.dec; p.classList.toggle("hi", on); p.classList.toggle("dim", !on); });

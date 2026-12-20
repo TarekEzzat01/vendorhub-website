@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>VendorHub · The procurement operating system for Saudi enterprises</title>
+<meta name="description" content="Plan, source, tender and contract every riyal of spend on one platform. 7,000+ qualified vendors, hosted in Saudi Arabia, ISO certified.">
+<meta name="theme-color" content="#06152b">
+<meta property="og:title" content="VendorHub · Plan, source and contract every riyal on one Saudi platform">
+<meta property="og:description" content="Planning, vendors, purchase requests, tenders, contracts and reports. All connected, hosted in Saudi Arabia.">
+<meta property="og:type" content="website">
+<link rel="icon" href="{{P}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ar" href="ar/">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("vh-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Sora:wght@500;600;650;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{P}}assets/css/site.css?v=1">
+</head>
+<body>
+{{SPRITE}}
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="VendorHub home"><span class="logo-mark" aria-hidden="true"></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#vendors">Vendors</a>
+      <a href="#budget">Budget</a>
+      <a href="#requests">Approvals</a>
+      <a href="#platform">Modules</a>
+      <a href="#roles">Roles</a>
+      <a href="#engage">Engage</a>
+    </nav>
+    <div class="nav-end">
+      <a class="lang-link" href="ar/" lang="ar" hreflang="ar">العربية</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch light and dark mode">{{i:sun|sun}}{{i:moon|moon}}</button>
+      <a class="nav-signin" href="https://app.vendorhub.sa/login">Sign in</a>
+      <a class="btn btn-primary" href="https://vendorhub.sa/demo/">Book a demo</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">{{i:menu}}</button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu" id="mmenu" aria-label="Mobile">
+  <a href="#vendors">Vendors</a>
+  <a href="#budget">Budget</a>
+  <a href="#requests">Approvals</a>
+  <a href="#platform">Modules</a>
+  <a href="#roles">Roles</a>
+  <a href="#engage">Engage</a>
+  <a href="ar/" lang="ar" hreflang="ar">العربية</a>
+  <a href="https://app.vendorhub.sa/login">Sign in</a>
+  <a class="btn btn-primary" href="https://vendorhub.sa/demo/">Book a demo</a>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap" data-enter>
+    <p class="hero-pre">Find qualified vendors. Control every riyal.</p>
+    <h1><span class="typed" data-words="Plan,Source,Tender,Contract,Govern">Plan</span> every riyal of spend <br>on one <span class="yellow">Saudi platform.</span></h1>
+    <p class="hero-sub">Planning, vendors, purchase requests, tenders, contracts and reports. All connected, hosted in Saudi Arabia.</p>
+    <div class="cta-pill">
+      <span class="stores" aria-hidden="true"><span class="tile c-mint">{{i:users}}</span></span>
+      <span class="cta-txt"><b>7,000+ qualified vendors</b><small>ready from day one</small></span>
+      <a class="btn btn-primary" href="https://vendorhub.sa/demo/">Book a demo {{i:arrow-right|arrow}}</a>
+    </div>
+    <div class="hero-links">
+      <a class="btn btn-ghost" href="https://app.vendorhub.sa/register">{{i:store}} Register as a supplier</a>
+      <a class="link" href="#platform">{{i:layers}} See the six modules</a>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="orbit">
+        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+        <svg class="spokes" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible" id="spokes"></svg>
+        <div class="core">{{MARK}}</div>
+        <div class="node gl c-mint" style="--x:-160px;--y:-34px;--d:-.4s">{{i:wallet}}</div>
+        <div class="node gl c-sky" style="--x:160px;--y:-34px;--d:-1.2s">{{i:users}}</div>
+        <div class="node gl c-orange" style="--x:-104px;--y:66px;--d:-2s">{{i:file-text}}</div>
+        <div class="node gl c-pink" style="--x:110px;--y:66px;--d:-2.6s">{{i:scale}}</div>
+        <div class="node" style="--x:-290px;--y:-30px;--d:-3.1s"><img src="{{P}}assets/icons/sap.svg" alt=""></div>
+        <div class="node" style="--x:290px;--y:-30px;--d:-.9s"><img src="{{P}}assets/icons/oracle.svg" alt=""></div>
+        <div class="node gl c-lime" style="--x:-236px;--y:92px;--d:-1.7s">{{i:file-pen-line}}</div>
+        <div class="node gl c-sun" style="--x:236px;--y:92px;--d:-3.6s">{{i:chart-column}}</div>
+        <div class="node gl c-cyan" style="--x:-130px;--y:-128px;--d:-2.2s">{{i:landmark}}</div>
+        <div class="node gl c-coral" style="--x:132px;--y:-128px;--d:-.2s">{{i:shield-check}}</div>
+        <div class="node far" style="--x:-440px;--y:40px;--d:-1.4s"><img src="{{P}}assets/icons/odoo.svg" alt=""></div>
+        <div class="node far gl c-sky" style="--x:440px;--y:40px;--d:-2.9s">{{i:sparkles}}</div>
+        <div class="node far txt" style="--x:-372px;--y:-112px;--d:-3.3s">Etimad</div>
+        <div class="node far txt" style="--x:372px;--y:-112px;--d:-.6s">ERP</div>
+      </div>
+      <div class="float-card f1"><span class="tile c-sky">{{i:users}}</span><span><b>42 qualified vendors replied</b><small>to one expression of interest · 3 hours</small></span></div>
+      <div class="float-card f2"><span class="tile c-lime">{{i:piggy-bank}}</span><span><b>20–30% savings delivered</b><small>through competitive, open sourcing</small></span></div>
+      <div class="float-card f3"><span class="tile c-mint">{{i:shield-check}}</span><span><b>PR-0418 routed to the committee</b><small>over SAR 5M · on record</small></span></div>
+    </div>
+
+    <div class="badges">
+      <span class="badge"><span class="logos"><span class="gl c-mint">{{i:badge-check}}</span></span><span><small>Certified</small><b>ISO 27001 · 22301 · 9001</b></span></span>
+      <span class="badge"><span class="logos"><span class="gl c-lime">{{i:map-pin}}</span></span><span><small>Hosted in</small><b>Saudi Arabia</b></span></span>
+      <span class="badge"><span class="logos"><span><img src="{{P}}assets/icons/sap.svg" alt=""></span><span><img src="{{P}}assets/icons/odoo.svg" alt=""></span></span><span><small>Works with</small><b>SAP · Oracle · Odoo</b></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee-sec" aria-label="Clients and vendor network">
+  <div class="wrap marquee-head">
+    <p>Trusted by government and private leaders. <b>7,000+ qualified vendors</b> and <b>3,000+ procurement operations</b> in 2026.</p>
+    <button class="pause-btn" type="button" aria-pressed="false">{{i:pause|pause}}{{i:play|play}}<span class="lbl">Pause</span></button>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="shops"></div>
+  </div>
+  <div class="marquee rev" aria-hidden="true">
+    <div class="track" id="miniads"></div>
+  </div>
+</section>
+
+<!-- VENDORS -->
+<section class="section" id="vendors">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow"><span class="dot"></span>Vendor Relationships</span>
+      <h2 class="h2">Know every vendor<br><span class="grad">before you engage.</span></h2>
+      <p class="lede">Search 7,000+ qualified vendors by CR number, activity, region, local content and Etimad status. Each one comes with verified administrative, technical and financial data.</p>
+    </div>
+    <div class="panel glow lib">
+      <aside class="lib-side" aria-label="Library sections">
+        <span class="it on">{{i:users}} Vendors</span>
+        <span class="it">{{i:layers}} Categories</span>
+        <span class="it">{{i:file-check}} Documents</span>
+        <span class="it">{{i:badge-check}} Evaluations</span>
+      </aside>
+      <div class="lib-main">
+        <div class="chips" role="list">
+          <span class="chip on" role="listitem"><span class="av" style="background:#1d5791">CT</span>Contracting</span>
+          <span class="chip" role="listitem"><span class="av" style="background:#0e7c86">FM</span>Facilities</span>
+          <span class="chip" role="listitem"><span class="av" style="background:#6b4bd1">IT</span>IT services</span>
+          <span class="chip" role="listitem"><span class="av" style="background:#c2583a">CS</span>Consulting</span>
+          <span class="chip" role="listitem"><span class="av" style="background:#2c6e57">LG</span>Logistics</span>
+          <span class="chip more" role="listitem">+7,000 vendors</span>
+        </div>
+        <div class="lib-bar">
+          <div class="who"><span class="av">07</span><div><b>Vendor 07</b><small>Contracting · Riyadh · Etimad registered</small></div></div>
+          <span class="watch-btn">Shortlisted</span>
+        </div>
+        <div class="ads">
+          <article class="ad"><div class="tags"><span class="tag">Verified</span><span class="tag">CR</span></div><div class="cr b">{{i:file-check}}<span class="hook">Commercial registration · valid</span></div><span class="save">{{i:eye}} View</span></article>
+          <article class="ad"><div class="tags"><span class="tag hot">Verified</span><span class="tag">Zakat</span></div><div class="cr e">{{i:landmark}}<span class="hook">Zakat certificate · valid</span></div><span class="save">{{i:eye}} View</span></article>
+          <article class="ad"><div class="tags"><span class="tag">2025</span><span class="tag">Finance</span></div><div class="cr d">{{i:chart-column}}<span class="hook">Financial statements · valid</span></div><span class="save">{{i:eye}} View</span></article>
+        </div>
+      </div>
+      <aside class="lib-watch">
+        <div>
+          <span class="live">Expression of interest</span>
+          <p style="margin-top:10px;font:600 17px/1.3 var(--f-head)">42 qualified vendors replied</p>
+          <small style="color:var(--muted);font-size:12.5px">One request · sent before the announcement</small>
+        </div>
+        <div class="cr a eoi" style="aspect-ratio:16/11;border-radius:14px"><b class="mono" data-count="42">42</b><small>in 3 hours</small></div>
+        <div class="stat2">
+          <div><small>Local content</small><b class="mono">62%</b></div>
+          <div><small>Performance</small><b class="mono">4.6 / 5</b></div>
+        </div>
+      </aside>
+    </div>
+    <p class="note">{{i:info}} Vendor names and scores on this page are sample data. The 42 replies in 3 hours is a real client result.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://vendorhub.sa/demo/">Book a demo {{i:arrow-right|arrow}}</a>
+      <a class="btn btn-ghost" href="https://app.vendorhub.sa/register">{{i:store}} Join as a supplier</a>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section class="section" id="budget">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow"><span class="dot"></span>Planning &amp; Budget</span>
+      <h2 class="h2">An approved budget isn't<br><span class="grad">money you still have.</span></h2>
+      <p class="lede">Plans, requests, tenders and contracts draw on one budget, so you see what is committed and what is still free.</p>
+    </div>
+
+    <div class="profit" id="profitGrid">
+      <div class="panel glow wf spot" id="wf">
+        <div class="panel-top">
+          <h3>{{i:receipt}} From approved budget to what's free <small>Facilities · 2026</small></h3>
+          <span class="sample">{{i:flask-conical}}Sample data</span>
+        </div>
+        <ul class="wf-rows">
+          <li class="wf-row in" style="--c:var(--mint);--s:0;--w:100;--n:0">
+            <span class="op">+</span><span class="tile c-mint">{{i:wallet}}</span>
+            <span class="lbl"><b>Approved budget</b><small>budget line FM-04</small></span>
+            <span class="bar"><i></i></span><span class="amt mono" data-count="15000000" data-prefix="SAR ">SAR 15,000,000</span>
+          </li>
+          <li class="wf-row" style="--c:var(--coral);--s:60;--w:40;--n:1">
+            <span class="op">−</span><span class="tile c-coral">{{i:file-pen-line}}</span>
+            <span class="lbl"><b>Awarded contracts</b><small>40% of the budget</small></span>
+            <span class="bar"><i></i></span><span class="amt mono" data-count="6000000" data-prefix="−SAR ">−SAR 6,000,000</span>
+          </li>
+          <li class="wf-row" style="--c:var(--pink);--s:43;--w:17;--n:2">
+            <span class="op">−</span><span class="tile c-pink">{{i:scale}}</span>
+            <span class="lbl"><b>Open tenders</b><small>held until award</small></span>
+            <span class="bar"><i></i></span><span class="amt mono" data-count="2600000" data-prefix="−SAR ">−SAR 2,600,000</span>
+          </li>
+          <li class="wf-row" style="--c:var(--orange);--s:34;--w:9;--n:3">
+            <span class="op">−</span><span class="tile c-orange">{{i:file-text}}</span>
+            <span class="lbl"><b>Requests in approval</b><small>reserved on the line</small></span>
+            <span class="bar"><i></i></span><span class="amt mono" data-count="1400000" data-prefix="−SAR ">−SAR 1,400,000</span>
+          </li>
+          <li class="wf-row" style="--c:var(--sun);--s:32;--w:2;--n:4">
+            <span class="op">−</span><span class="tile c-sun">{{i:refresh-cw}}</span>
+            <span class="lbl"><b>Change orders</b><small>approved this year</small></span>
+            <span class="bar"><i></i></span><span class="amt mono" data-count="240000" data-prefix="−SAR ">−SAR 240,000</span>
+          </li>
+          <li class="wf-row in total" style="--c:var(--lime);--s:0;--w:32;--n:5">
+            <span class="op">=</span><span class="tile c-lime">{{i:piggy-bank}}</span>
+            <span class="lbl"><b>Still free</b><small>32% of the budget</small></span>
+            <span class="bar"><i></i></span><span class="amt mono" data-count="4760000" data-prefix="SAR ">SAR 4,760,000</span>
+          </li>
+        </ul>
+        <div class="wf-foot">
+          <span class="verdict">{{i:triangle-alert}} 68% committed by mid-year</span>
+          <span>Every request checks its budget line <b>before</b> it is routed.</span>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="panel keep spot">
+          <div class="panel-top">
+            <h3>{{i:scale}} Estimated vs. what you keep</h3>
+          </div>
+          <div class="keep-grid">
+            <div class="keep-col">
+              <div class="top"><span class="tile c-cyan">{{i:banknote}}</span>Estimated</div>
+              <div class="big mono" data-count="8000000" data-prefix="SAR ">SAR 8,000,000</div>
+              <div class="sub">value of this year's tenders</div>
+              <div class="stack" aria-hidden="true">
+                <span style="--c:var(--coral);--w:75"></span><span style="--c:var(--lime);--w:25"></span>
+              </div>
+            </div>
+            <div class="keep-col">
+              <div class="top"><span class="tile c-lime">{{i:vault}}</span>Kept in the plan</div>
+              <div class="big mono" style="color:var(--lime)" data-count="2000000" data-prefix="SAR ">SAR 2,000,000</div>
+              <div class="sub">saved through open competition</div>
+              <div class="vault" aria-hidden="true"><i></i></div>
+            </div>
+          </div>
+          <div class="legend"><span style="--c:var(--coral)">Awarded</span><span style="--c:var(--lime)">Saved</span></div>
+          <div class="cent"><b>25%</b><span>of the estimate went back to your plan.</span></div>
+        </div>
+
+        <div class="panel brief spot">
+          <div class="panel-top">
+            <h3>{{i:wallet}} Budget brief <small>Sunday · 08:00</small></h3>
+            <span class="sample">Sample</span>
+          </div>
+          <ul class="brief-list">
+            <li><span class="tile c-cyan">{{i:landmark}}</span><span><b>Committed isn't spent.</b> SAR 2.6M sits in open tenders until award.</span></li>
+            <li><span class="tile c-orange">{{i:users}}</span><span><b>One request waits for the committee:</b> PR-0418 is over SAR 5M.</span></li>
+            <li><span class="tile c-lime">{{i:trending-up}}</span><span><b>Local content on awarded contracts: 41%,</b> tracked per contract.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="fine center">Sample plan, sample numbers. The 20–30% savings range comes from live client work.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://vendorhub.sa/demo/">Book a demo {{i:arrow-right|arrow}}</a>
+      <a class="btn btn-ghost" href="#roles">{{i:chart-column}} See the dashboards</a>
+    </div>
+  </div>
+</section>
+
+<!-- REQUESTS -->
+<section class="section" id="requests">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow"><span class="dot"></span>Purchase Requests</span>
+      <h2 class="h2">Every request is routed<br><span class="grad">by your authority matrix.</span></h2>
+      <p class="lede">Budget line, value and department decide who approves. Every step and every decision stays on record.</p>
+    </div>
+    <div class="panel glow table-wrap">
+      <div class="panel-top" style="padding:14px 16px 0;margin-bottom:6px">
+        <h3>{{i:file-text}} Purchase requests <small>this week</small></h3>
+        <span class="sample">Sample data</span>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th>Request</th><th class="num">Value</th><th class="num">Budget line</th><th class="num">Approvals</th><th class="ai-col">{{i:history}} Next step</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-set"><div class="adset"><span class="brand-tile gl c-mint">{{i:building-2}}</span><div><b>PR-0418 · Contracting works</b><small>Facilities</small></div></div></td>
+            <td class="num" data-l="Value">SAR 6.2M</td><td class="num" data-l="Budget line">FM-04</td>
+            <td class="num" data-l="Approvals"><span class="roas" style="--c:var(--sky);--v:66">2 of 3 <span class="meter"><i></i></span></span></td>
+            <td class="ai-col"><span class="decision" style="--c:var(--sky)">{{i:users}} Committee</span><span class="why">Over SAR 5M, so the procurement committee decides.</span></td>
+          </tr>
+          <tr>
+            <td class="c-set"><div class="adset"><span class="brand-tile gl c-sky">{{i:laptop}}</span><div><b>PR-0421 · Laptops for 40 staff</b><small>IT</small></div></div></td>
+            <td class="num" data-l="Value">SAR 280K</td><td class="num" data-l="Budget line">IT-02</td>
+            <td class="num" data-l="Approvals"><span class="roas" style="--c:var(--lime);--v:100">2 of 2 <span class="meter"><i></i></span></span></td>
+            <td class="ai-col"><span class="decision" style="--c:var(--lime)">{{i:check}} Approved</span><span class="why">Within the department head's limit.</span></td>
+          </tr>
+          <tr>
+            <td class="c-set"><div class="adset"><span class="brand-tile gl c-orange">{{i:hard-hat}}</span><div><b>PR-0423 · HVAC spare parts</b><small>Facilities</small></div></div></td>
+            <td class="num" data-l="Value">SAR 95K</td><td class="num" data-l="Budget line">FM-07</td>
+            <td class="num" data-l="Approvals"><span class="roas" style="--c:var(--mint);--v:50">1 of 2 <span class="meter"><i></i></span></span></td>
+            <td class="ai-col"><span class="decision" style="--c:var(--mint)">{{i:send}} Expression of interest</span><span class="why">Sent to qualified local vendors before announcing.</span></td>
+          </tr>
+          <tr>
+            <td class="c-set"><div class="adset"><span class="brand-tile gl c-pink">{{i:briefcase}}</span><div><b>PR-0425 · Legal advisory</b><small>Legal</small></div></div></td>
+            <td class="num" data-l="Value">SAR 420K</td><td class="num" data-l="Budget line">LG-01</td>
+            <td class="num" data-l="Approvals"><span class="roas" style="--c:var(--orange);--v:33">1 of 3 <span class="meter"><i></i></span></span></td>
+            <td class="ai-col"><span class="decision" style="--c:var(--orange)">{{i:clock}} Department head</span><span class="why">Waiting 2 days. A reminder went out this morning.</span></td>
+          </tr>
+          <tr>
+            <td class="c-set"><div class="adset"><span class="brand-tile gl c-coral">{{i:megaphone}}</span><div><b>PR-0427 · Event venue</b><small>Marketing</small></div></div></td>
+            <td class="num" data-l="Value">SAR 160K</td><td class="num" data-l="Budget line">None</td>
+            <td class="num" data-l="Approvals"><span class="roas" style="--c:var(--coral);--v:2">0 of 2 <span class="meter"><i></i></span></span></td>
+            <td class="ai-col"><span class="decision" style="--c:var(--coral)">{{i:triangle-alert}} Needs a budget line</span><span class="why">No funded line for it in the 2026 plan.</span></td>
+          </tr>
+          <tr>
+            <td class="c-set"><div class="adset"><span class="brand-tile gl c-lime">{{i:package}}</span><div><b>PR-0430 · Cleaning services</b><small>Facilities</small></div></div></td>
+            <td class="num" data-l="Value">SAR 1.1M</td><td class="num" data-l="Budget line">FM-02</td>
+            <td class="num" data-l="Approvals"><span class="roas" style="--c:var(--lime);--v:100">3 of 3 <span class="meter"><i></i></span></span></td>
+            <td class="ai-col"><span class="decision" style="--c:var(--lime)">{{i:file-pen-line}} Contract</span><span class="why">Awarded through tender T-2026-108.</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tbl-foot">
+        <span class="g">{{i:shield-check}} Rule: contracts over SAR 5M always go to the procurement committee.</span>
+        <span class="g">{{i:history}} Every approval on record</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="section" id="platform">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow"><span class="dot"></span>Six modules</span>
+      <h2 class="h2">One platform for the<br><span class="grad">full procurement lifecycle.</span></h2>
+      <p class="lede">Planning, vendors, requests, tenders, contracts and reports share one record, in the order your work happens. Pick a module.</p>
+    </div>
+
+    <div class="panel glow ops">
+      <div class="op-list" role="tablist" aria-label="Modules" id="opList"></div>
+      <div>
+        <div class="flow" id="flow">
+          <svg class="links" id="links" aria-hidden="true"></svg>
+          <div class="flow-col" id="reads"><small>Uses</small></div>
+          <div class="op-card" id="opCard" role="tabpanel" aria-live="polite"></div>
+          <div class="flow-col" id="decides"><small>Does</small>
+            <span class="pill dec" data-d="Route">Route</span>
+            <span class="pill dec" data-d="Approve">Approve</span>
+            <span class="pill dec" data-d="Alert">Alert</span>
+          </div>
+          <div class="flow-col" id="tells"><small>Updates</small>
+            <span class="pill"><span class="tile c-mint">{{i:bell}}</span>VendorHub</span>
+            <span class="pill"><span class="tile c-sky">{{i:mail}}</span>Email</span>
+            <span class="pill"><span class="brand-tile"><img src="{{P}}assets/icons/sap.svg" alt=""></span>Your ERP</span>
+          </div>
+        </div>
+        <div class="ask" id="ask">
+          <span class="tile c-mint" id="askIcon">{{i:wallet}}</span>
+          <div>
+            <div class="meta">{{i:bell}}<b id="askName">Planning &amp; Budget</b> · <span id="askTime">08:02</span></div>
+            <p id="askText">PR-0423 needs SAR 95,000 from budget line FM-07. Reserve it?</p>
+            <div class="acts">
+              <button class="btn btn-primary" type="button" id="approve">{{i:check}} Approve</button>
+              <button class="btn btn-ghost" type="button" id="skip">Later</button>
+            </div>
+            <div class="done" id="done">{{i:check}} <span id="doneText">Reserved against FM-07.</span> <button class="undo" type="button" id="undo">Undo</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://vendorhub.sa/demo/">See it on your own process {{i:arrow-right|arrow}}</a>
+      <a class="btn btn-ghost" href="#companions">{{i:sparkles}} Cortex and Marketplace</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANIONS -->
+<section class="section" id="companions">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow"><span class="dot"></span>Beyond the modules</span>
+      <h2 class="h2">Two companion products<br><span class="grad">and a network that answers.</span></h2>
+      <p class="lede">Cortex drafts the documents, the Marketplace opens your vendors' catalogue, and one expression of interest brings qualified replies within hours.</p>
+    </div>
+    <div class="trio">
+      <article class="panel op3 spot" style="--c:var(--pink)">
+        <div class="hd"><span class="tile c-pink">{{i:sparkles}}</span><div><b>Cortex</b><small>Drafts scopes of work and tender booklets</small></div></div>
+        <p>Every tender starts from a strong, consistent draft, written in minutes.</p>
+        <div class="screen">
+          <div class="row"><small>{{i:file-text}} Scope of work</small><span class="live">Drafting</span></div>
+          <div class="typer" data-typer>
+            <p>Scope of work: facility maintenance</p>
+            <p>1. Preventive maintenance for HVAC and electrical systems</p>
+            <p>2. Spare parts supplied from local vendors</p>
+            <p>3. Monthly performance report to the facilities team</p>
+          </div>
+          <div class="variants docs"><span>{{i:file-text}} Scope</span><span>{{i:file-check}} Booklet</span><span>{{i:scale}} Criteria</span></div>
+        </div>
+      </article>
+      <article class="panel op3 spot" style="--c:var(--sky)">
+        <div class="hd"><span class="tile c-sky">{{i:send}}</span><div><b>Expression of interest</b><small>Asks the network before you announce</small></div></div>
+        <p>One request reaches qualified vendors, and their replies arrive ready to compare.</p>
+        <div class="screen">
+          <div class="row"><small>Qualified replies · one request</small><span class="live">Real result</span></div>
+          <svg class="chart" viewBox="0 0 300 96" preserveAspectRatio="none" aria-hidden="true">
+            <path class="usual" d="M0 86 H300"/>
+            <path class="line" d="M0 86 C30 84 50 70 80 58 S140 36 180 26 S250 14 300 10"/>
+            <circle class="dot" cx="300" cy="10" r="4"/>
+          </svg>
+          <div class="alert">{{i:users}}<span><b>42 qualified replies in 3 hours</b>Each from a vendor with verified documents.</span></div>
+          <div class="row"><small>Sent before the opportunity was announced</small><b class="mono">3 h</b></div>
+        </div>
+      </article>
+      <article class="panel op3 spot" style="--c:var(--orange)">
+        <div class="hd"><span class="tile c-orange">{{i:store}}</span><div><b>Marketplace</b><small>Set up for each client</small></div></div>
+        <p>Connects your organisation with qualified vendors' products and services.</p>
+        <div class="screen">
+          <div class="row"><small>Catalogue · qualified vendors</small><span class="sample">Sample</span></div>
+          <div class="shelf">
+            <span class="c-mint">{{i:package}}</span><span class="c-sky">{{i:laptop}}</span><span class="c-pink">{{i:armchair}}</span>
+            <span class="c-orange">{{i:hard-hat}}</span><span class="c-lime">{{i:printer}}</span><span class="c-sun">{{i:truck}}</span>
+          </div>
+          <div class="alert">{{i:store}}<span><b>One catalogue, your rules</b>Only vendors you qualified appear.</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="section" id="roles">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow"><span class="dot"></span>BI &amp; Reports</span>
+      <h2 class="h2">Each person opens VendorHub<br><span class="grad">to what needs them.</span></h2>
+      <p class="lede">Real-time views for decision-makers: what changed, why, and what needs a decision today. Pick a role.</p>
+    </div>
+    <div class="panel glow mb">
+      <div class="people" role="tablist" aria-label="Roles" id="people"></div>
+      <div class="steps-col">
+        <p class="lead" id="briefLead">Savings, cycle time and the decisions waiting on the procurement lead.</p>
+        <p class="steps-h">What this view pulls together</p>
+        <ol class="steps">
+          <li><span class="n">1</span><span>Plans and budgets for this role</span></li>
+          <li><span class="n">2</span><span>Requests and approvals waiting</span></li>
+          <li><span class="n">3</span><span>Tenders and contracts in progress</span></li>
+          <li><span class="n">4</span><span>What needs a decision today</span></li>
+        </ol>
+        <div class="lands">{{i:bell}} In <b>VendorHub</b> <span id="briefWhen">· role-based view</span></div>
+      </div>
+      <div class="phone" aria-live="polite">
+        <div class="phone-in">
+          <div class="ph-status"><span>08:00</span><span class="island"></span><span>5G</span></div>
+          <div class="ph-head"><span class="av">{{MARK}}</span><div><b>VendorHub</b><small>Role view</small></div></div>
+          <div class="ph-body" id="phBody"></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine center">Sample organisation, sample numbers.</p>
+  </div>
+</section>
+
+<!-- ENGAGE -->
+<section class="section" id="engage">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow"><span class="dot"></span>Engagement</span>
+      <h2 class="h2">Start with the platform.<br><span class="grad">Add experts when you need them.</span></h2>
+      <p class="lede">Every engagement includes the six modules, hosting in Saudi Arabia and workflows configured to your policies.</p>
+    </div>
+    <div class="plans">
+      <article class="panel plan spot">
+        <div class="ph"><h3><span class="tile c-cyan">{{i:layers}}</span>Platform</h3><span class="flag" style="--c:var(--sky)">Core</span></div>
+        <p class="for">For a procurement team that runs its own process.</p>
+        <div class="price q"><b>Custom quote</b><span>per organisation</span></div>
+        <p class="trial">Live demo on your own scenarios</p>
+        <ul class="feat">
+          <li>{{i:check}}The six modules, from annual plan to reports</li>
+          <li>{{i:check}}Workflows, request types and authority matrices set to your policies</li>
+          <li>{{i:check}}7,000+ qualified vendors from day one</li>
+          <li>{{i:check}}Hosted in Saudi Arabia · ISO 27001, 22301, 9001</li>
+          <li>{{i:check}}Add users as more teams join</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://vendorhub.sa/demo/">Book a demo {{i:arrow-right|arrow}}</a>
+      </article>
+      <article class="panel plan pop glow spot">
+        <div class="ph"><h3><span class="tile c-mint">{{i:handshake}}</span>Platform + Experts</h3><span class="flag" style="--c:var(--mint)">Recommended</span></div>
+        <p class="for">For organisations that want procurement experts on hand.</p>
+        <div class="price q"><b>Custom quote</b><span>per organisation</span></div>
+        <p class="trial">Services from Sarh Procurement Hub</p>
+        <ul class="feat">
+          <li>{{i:check}}Everything in Platform</li>
+          <li>{{i:check}}ERP integration with SAP, Oracle, Odoo and others</li>
+          <li>{{i:check}}An on-site or remote account manager</li>
+          <li>{{i:check}}Procurement consulting: strategy, categories, policies, governance</li>
+        </ul>
+        <a class="btn btn-primary" href="https://vendorhub.sa/demo/">Talk to us {{i:arrow-right|arrow}}</a>
+      </article>
+      <article class="panel plan spot">
+        <div class="ph"><h3><span class="tile c-lime">{{i:users}}</span>Managed operations</h3><span class="flag" style="--c:var(--lime)">Full service</span></div>
+        <p class="for">For organisations without a full procurement team.</p>
+        <div class="price q"><b>Custom quote</b><span>per organisation</span></div>
+        <p class="trial">Services from Sarh Procurement Hub</p>
+        <ul class="feat">
+          <li>{{i:check}}Everything in Platform + Experts</li>
+          <li>{{i:check}}Managed procurement operations, end to end</li>
+          <li>{{i:check}}Supplier qualification and contract lifecycle support</li>
+          <li>{{i:check}}SPOC: the Saudi Center for Procurement Operations model</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://vendorhub.sa/demo/">Talk to us {{i:arrow-right|arrow}}</a>
+      </article>
+    </div>
+    <div class="price-foot">
+      <div class="panel"><div><span class="tile c-pink">{{i:sparkles}}</span><div><b>Cortex · companion product</b><small>Drafts scopes of work and tender booklets in minutes.</small></div></div></div>
+      <div class="panel"><div><span class="tile c-orange">{{i:store}}</span><div><b>Marketplace · companion product</b><small>Set up for each client, with qualified vendors' products and services.</small></div></div><a class="btn btn-ghost" href="https://vendorhub.sa/demo/">Ask about it</a></div>
+    </div>
+    <p class="fine center">Services are offered by Sarh Procurement Hub, VendorHub's parent company, as paid add-ons.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow"><span class="dot"></span>Questions</span>
+      <h2 class="h2">What procurement, finance and IT<br><span class="grad">ask us first.</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary>What is VendorHub?{{i:chevron-down}}</summary><p class="ans">VendorHub is a Saudi procurement technology company. Our platform digitises the full procurement cycle for government, semi-government and private organisations, from the annual plan to contracts and reports.</p></details>
+      <details><summary>Where is our data hosted?{{i:chevron-down}}</summary><p class="ans">All platform data is hosted inside the Kingdom of Saudi Arabia. VendorHub holds ISO 27001, ISO 22301 and ISO 9001 certification and is aligned with NCA cybersecurity controls.</p></details>
+      <details><summary>Does VendorHub work with our ERP?{{i:chevron-down}}</summary><p class="ans">Yes. VendorHub connects to SAP, Oracle, Odoo and other ERP systems, so your ERP stays in place. ERP integration is offered as part of the engagement.</p></details>
+      <details><summary>Can it follow our own policies and approval rules?{{i:chevron-down}}</summary><p class="ans">Yes. Workflows, request types, contract types and authority matrices are configured to your policies, and each request is routed to the right approvers by department and requester.</p></details>
+      <details><summary>How do we find qualified vendors?{{i:chevron-down}}</summary><p class="ans">You start with a network of 7,000+ qualified vendors with verified administrative, technical and financial data. Search by CR number, activity, region, local content ratio and Etimad status, then send RFIs, NDAs and expressions of interest.</p></details>
+      <details><summary>Does VendorHub track local content?{{i:chevron-down}}</summary><p class="ans">Yes. Local content ratio is part of vendor search, and it is tracked through every stage of each contract.</p></details>
+      <details><summary>How do suppliers join?{{i:chevron-down}}</summary><p class="ans">Suppliers register once at app.vendorhub.sa/register and can then receive expressions of interest, RFIs and tender invitations.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta" id="start">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Live demo</span>
+    <h2 class="h2">Find qualified vendors. Control every riyal. <span class="grad">Run procurement on one Saudi platform.</span></h2>
+    <p class="lede">Book a live demo and see VendorHub set up around your request types, approval routes and policies.</p>
+    <div class="cta-pill">
+      <span class="stores" aria-hidden="true"><span class="tile c-mint">{{i:calendar}}</span></span>
+      <span class="cta-txt"><b>A walkthrough on your own scenarios</b><small>with our team in Riyadh</small></span>
+      <a class="btn btn-primary" href="https://vendorhub.sa/demo/">Book a demo {{i:arrow-right|arrow}}</a>
+    </div>
+    <div class="stats">
+      <span>{{i:users}} 7,000+ qualified vendors</span>
+      <span>{{i:map-pin}} Hosted in Saudi Arabia</span>
+      <span>{{i:badge-check}} ISO 27001 · 22301 · 9001</span>
+    </div>
+    <div class="hero-links" style="margin-top:18px"><a class="link" href="https://app.vendorhub.sa/register">{{i:store}} Register as a supplier</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="VendorHub home"><span class="logo-full" aria-hidden="true"></span></a>
+        <p>The procurement operating system for Saudi enterprises.</p>
+        <ul class="contact">
+          <li>{{i:phone}}<a href="tel:+966531000142" dir="ltr" class="mono">+966 53 100 0142</a></li>
+          <li>{{i:mail}}<a href="mailto:info@vendorhub.sa">info@vendorhub.sa</a></li>
+          <li>{{i:map-pin}}<span>Riyadh, Kingdom of Saudi Arabia</span></li>
+        </ul>
+      </div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="#budget">Planning &amp; Budget</a></li>
+        <li><a href="#vendors">Vendor Relationships</a></li>
+        <li><a href="#requests">Purchase Requests</a></li>
+        <li><a href="#platform">Tendering</a></li>
+        <li><a href="#platform">Contracts</a></li>
+        <li><a href="#roles">BI &amp; Reports</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="#companions">Cortex &amp; Marketplace</a></li>
+        <li><a href="#engage">Engagement</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://procurementhub.sa">Sarh Procurement Hub</a></li>
+      </ul></div>
+      <div><h4>Get started</h4><ul>
+        <li><a href="https://vendorhub.sa/demo/">Book a demo</a></li>
+        <li><a href="https://app.vendorhub.sa/login">Sign in</a></li>
+        <li><a href="https://app.vendorhub.sa/register">Register as a supplier</a></li>
+        <li><a href="ar/" lang="ar" hreflang="ar">العربية</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 VendorHub. A Sarh Procurement Hub company.</span>
+      <span class="mono">ISO 27001 · ISO 22301 · ISO 9001</span>
+    </div>
+  </div>
+</footer>
+
+<script src="{{P}}assets/js/site.js?v=1" defer></script>
+</body>
+</html>

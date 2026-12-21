@@ -1285,3 +1285,21 @@ button.chip:hover { transform: translateY(-1px); border-color: var(--line-2); }
 @media (min-width: 1101px) { .lib { grid-template-columns: 180px 1fr 330px; } }
 @media (max-width: 760px) { .badge b, .badge small { white-space: normal; } .lib-watch .eoi-h { white-space: normal; } }
 @media (max-width: 760px) { #libMain .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; } }
+/* chips = category filters, one row (Tarek, 21 Dec) */
+@media (min-width: 761px) {
+  #libMain .chips { flex-wrap: nowrap; gap: 5px; }
+  #libMain button.chip, #libMain .chip { height: 32px; font-size: 12px; gap: 5px; padding: 0 10px 0 4px; flex: none; }
+  #libMain .chip.more { padding: 0 10px; }
+}
+#libMain .chip .av { width: 24px; height: 24px; }
+#libMain .chip .av .i { width: 13px; height: 13px; color: #fff; }
+@media (min-width: 1101px) { .lib { grid-template-columns: 166px 1fr 330px; } }
+#libMain .chips { overflow-x: auto; }
+#libMain .chip .av { width: 22px; height: 22px; }
+#libMain .chips { gap: 4px; }
+@media (min-width: 1101px) and (max-width: 1399px) {
+  .lib { grid-template-columns: 166px 1fr; }
+  .lib-watch { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.2fr 1fr 1fr; align-items: center; }
+  [dir="rtl"] .lib-watch { border-right: 0; }
+  .lib-watch .cr.eoi { aspect-ratio: auto !important; min-height: 110px; }
+}

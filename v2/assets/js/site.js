@@ -315,7 +315,7 @@
     }).join("") + "</div>";
   }
   function vChips() {
-    return '<div class="chips" role="list">' + VCATS.map(function (c, i) { return '<button type="button" class="chip' + (i === vs.cat ? " on" : "") + '" data-cat="' + i + '"><span class="av" style="background:' + c.bg + '">' + c.ab + "</span>" + esc(c.n) + "</button>"; }).join("") + '<span class="chip more">' + T("+7,000 vendors", "+7,000 مورد") + "</span></div>";
+    return '<div class="chips" role="group" aria-label="' + T("Filter vendors by category", "تصفية الموردين حسب التصنيف") + '">' + VCATS.slice(0, 5).map(function (c, i) { return '<button type="button" class="chip' + (i === vs.cat ? " on" : "") + '" data-cat="' + i + '" aria-pressed="' + (i === vs.cat) + '"><span class="av" style="background:' + c.bg + '">' + ic(c.ic) + "</span>" + esc(c.n) + "</button>"; }).join("") + '<span class="chip more">' + T("+7,000 vendors", "+7,000 مورد") + "</span></div>";
   }
   function vRender(anim) {
     var v = VCATS[vs.cat], h = "";

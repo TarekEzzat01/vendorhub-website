@@ -144,7 +144,7 @@
     { id: "vendors", name: "علاقات الموردين", sub: "ملف شامل لكل مورد", c: "sky", icon: "users", when: "الوحدة 02",
       reads: [["users", "شبكة الموردين"], ["landmark", "حالة اعتماد"]], rule: "ادعُ فقط الموردين بسجل تجاري وزكاة وقوائم مالية سارية.", tools: ["السجل التجاري", "الوثائق", "التقييمات"],
       guard: "الوثيقة المنتهية تمنع الدعوة.", dec: "Alert", time: "09:15",
-      ask: "شهادة الزكاة للمورد 12 تنتهي خلال 9 أيام. نطلب منه رفع الجديدة؟", done: "أُرسل الطلب للمورد 12." },
+      ask: "شهادة الزكاة للمورد ب تنتهي خلال 9 أيام. نطلب منه رفع الجديدة؟", done: "أُرسل الطلب للمورد ب." },
     { id: "requests", name: "طلبات الشراء", sub: "توجيه حسب مصفوفة الصلاحيات", c: "orange", icon: "file-text", when: "الوحدة 03",
       reads: [["building-2", "الإدارات"], ["wallet", "بنود الميزانية"]], rule: "وجّه كل طلب حسب الإدارة ومنشئ الطلب والقيمة.", tools: ["أنواع الطلبات", "مصفوفة الصلاحيات", "الموافقات"],
       guard: "لا يتخطى أي طلب معتمِدًا مطلوبًا.", dec: "Approve", time: "10:40",
@@ -152,7 +152,7 @@
     { id: "tenders", name: "المنافسات", sub: "لجان وتقييم وتوثيق لكل قرار", c: "pink", icon: "scale", when: "الوحدة 04",
       reads: [["file-check", "العروض"], ["users", "اللجنة"]], rule: "قيّم العروض وفق معايير فنية ومالية ومعايير الجودة.", tools: ["التقييم", "اللجنة", "الترسية"],
       guard: "الترسية تحتاج تقييم كل أعضاء اللجنة.", dec: "Approve", time: "12:05",
-      ask: "T-2026-114: قيّم 5 من 5 أعضاء، والمورد 07 في المقدمة بـ 89. هل توصي بالترسية؟", done: "سُجّلت توصية الترسية." },
+      ask: "T-2026-114: قيّم 5 من 5 أعضاء، والمورد أ في المقدمة بـ 89. هل توصي بالترسية؟", done: "سُجّلت توصية الترسية." },
     { id: "contracts", name: "العقود", sub: "المراحل وأوامر التغيير والمحتوى المحلي", c: "lime", icon: "file-pen-line", when: "الوحدة 05",
       reads: [["file-pen-line", "العقود"], ["sap", "نظام ERP"]], rule: "تابع كل مرحلة وأمر تغيير ونسبة المحتوى المحلي.", tools: ["المراحل", "أوامر التغيير", "المحتوى المحلي"],
       guard: "كل أمر تغيير يحتاج موافقة.", dec: "Approve", time: "14:20",
@@ -169,7 +169,7 @@
     { id: "vendors", name: "Vendor Relationships", sub: "A 360° profile for every vendor", c: "sky", icon: "users", when: "Module 02",
       reads: [["users", "Vendor network"], ["landmark", "Etimad status"]], rule: "Invite only vendors with valid CR, Zakat and financial documents.", tools: ["CR check", "Documents", "Evaluations"],
       guard: "An expired document blocks the invitation.", dec: "Alert", time: "09:15",
-      ask: "Vendor 12's Zakat certificate expires in 9 days. Ask them to upload the new one?", done: "Request sent to Vendor 12." },
+      ask: "Vendor B's Zakat certificate expires in 9 days. Ask them to upload the new one?", done: "Request sent to Vendor B." },
     { id: "requests", name: "Purchase Requests", sub: "Routed by your authority matrix", c: "orange", icon: "file-text", when: "Module 03",
       reads: [["building-2", "Departments"], ["wallet", "Budget lines"]], rule: "Route each request by department, requester and value.", tools: ["Request types", "Authority matrix", "Approvals"],
       guard: "No request skips a required approver.", dec: "Approve", time: "10:40",
@@ -177,7 +177,7 @@
     { id: "tenders", name: "Tendering", sub: "Committees, scoring, every decision on record", c: "pink", icon: "scale", when: "Module 04",
       reads: [["file-check", "Offers"], ["users", "Committee"]], rule: "Score offers on technical, financial and quality criteria.", tools: ["Scoring", "Committee", "Award"],
       guard: "An award needs every committee score.", dec: "Approve", time: "12:05",
-      ask: "T-2026-114: 5 of 5 members scored. Vendor 07 leads with 89. Recommend the award?", done: "Award recommendation recorded." },
+      ask: "T-2026-114: 5 of 5 members scored. Vendor A leads with 89. Recommend the award?", done: "Award recommendation recorded." },
     { id: "contracts", name: "Contracts", sub: "Phases, change orders, local content", c: "lime", icon: "file-pen-line", when: "Module 05",
       reads: [["file-pen-line", "Contracts"], ["sap", "ERP"]], rule: "Track every phase, change order and local content share.", tools: ["Phases", "Change orders", "Local content"],
       guard: "Every change order needs an approval.", dec: "Approve", time: "14:20",
@@ -286,12 +286,12 @@
 
   /* ---------- vendors: an interactive library ---------- */
   var VCATS = [
-    { ab: "CT", bg: "#1d5791", ic: "hard-hat", n: T("Contracting", "المقاولات"), cnt: "1,240", no: "07", city: T("Riyadh", "الرياض"), cr: "1010 •••• 42", lc: 62, sc: [93, 90, 94, 91] },
-    { ab: "FM", bg: "#0e7c86", ic: "building-2", n: T("Facilities", "المرافق"), cnt: "860", no: "12", city: T("Jeddah", "جدة"), cr: "4030 •••• 18", lc: 71, sc: [88, 90, 91, 87] },
-    { ab: "IT", bg: "#6b4bd1", ic: "laptop", n: T("IT services", "الخدمات التقنية"), cnt: "710", no: "21", city: T("Riyadh", "الرياض"), cr: "1010 •••• 77", lc: 48, sc: [95, 84, 89, 93] },
-    { ab: "CS", bg: "#c2583a", ic: "briefcase", n: T("Consulting", "الاستشارات"), cnt: "640", no: "03", city: T("Dammam", "الدمام"), cr: "2050 •••• 09", lc: 55, sc: [90, 86, 92, 88] },
-    { ab: "LG", bg: "#2c6e57", ic: "truck", n: T("Logistics", "الخدمات اللوجستية"), cnt: "520", no: "15", city: T("Jeddah", "جدة"), cr: "4030 •••• 63", lc: 66, sc: [86, 91, 95, 85] },
-    { ab: "SP", bg: "#8a6d12", ic: "package", n: T("Supplies", "التوريدات"), cnt: "1,980", no: "28", city: T("Riyadh", "الرياض"), cr: "1010 •••• 35", lc: 74, sc: [84, 89, 93, 86] }
+    { ab: "CT", bg: "#1d5791", ic: "hard-hat", n: T("Contracting", "المقاولات"), cnt: "1,240", no: T("A", "أ"), city: T("Riyadh", "الرياض"), cr: "1101 •••• 42", zk: "3021 •••• 59", lc: 62, sc: [93, 90, 94, 91] },
+    { ab: "FM", bg: "#0e7c86", ic: "building-2", n: T("Facilities", "المرافق"), cnt: "860", no: T("B", "ب"), city: T("Jeddah", "جدة"), cr: "1104 •••• 18", zk: "3047 •••• 35", lc: 71, sc: [88, 90, 91, 87] },
+    { ab: "IT", bg: "#6b4bd1", ic: "laptop", n: T("IT services", "الخدمات التقنية"), cnt: "710", no: T("C", "ج"), city: T("Riyadh", "الرياض"), cr: "1107 •••• 77", zk: "3015 •••• 94", lc: 48, sc: [95, 84, 89, 93] },
+    { ab: "CS", bg: "#c2583a", ic: "briefcase", n: T("Consulting", "الاستشارات"), cnt: "640", no: T("D", "د"), city: T("Dammam", "الدمام"), cr: "1109 •••• 09", zk: "3062 •••• 26", lc: 55, sc: [90, 86, 92, 88] },
+    { ab: "LG", bg: "#2c6e57", ic: "truck", n: T("Logistics", "الخدمات اللوجستية"), cnt: "520", no: T("E", "هـ"), city: T("Jeddah", "جدة"), cr: "1112 •••• 63", zk: "3038 •••• 80", lc: 66, sc: [86, 91, 95, 85] },
+    { ab: "SP", bg: "#8a6d12", ic: "package", n: T("Supplies", "التوريدات"), cnt: "1,980", no: T("F", "و"), city: T("Riyadh", "الرياض"), cr: "1115 •••• 35", zk: "3054 •••• 52", lc: 74, sc: [84, 89, 93, 86] }
   ];
   var VTABS = [["users", T("Vendors", "الموردون")], ["layers", T("Categories", "التصنيفات")], ["file-check", T("Documents", "الوثائق")], ["badge-check", T("Evaluations", "التقييمات")]];
   var vs = { tab: 0, cat: 0 }, libSide = $("#libSide"), libMain = $("#libMain");
@@ -301,9 +301,9 @@
   }
   function vDocs(v) {
     var D = [
-      ["CR", "sky", T("Commercial registration", "السجل التجاري"), '<span dir="ltr">CR ' + v.cr + "</span>", T("Ministry of Commerce", "وزارة التجارة"), T("Valid until", "سارٍ حتى"), T("Mar 2027", "مارس 2027"), 72],
-      ["ZATCA", "lime", T("Zakat certificate", "شهادة الزكاة"), "ZATCA · 2026", T("ZATCA", "هيئة الزكاة والضريبة والجمارك"), T("Valid until", "سارية حتى"), T("Apr 2027", "أبريل 2027"), 80],
-      ["FS", "orange", T("Financial statements", "القوائم المالية"), T("Audited · FY 2025", "مدققة · 2025"), T("External auditor", "مراجع خارجي"), T("Next update", "التحديث القادم"), "FY 2026", 58]
+      ["CR", "sky", T("Commercial registration", "السجل التجاري"), '<bdo dir="ltr">' + v.cr + "</bdo>", T("Ministry of Commerce", "وزارة التجارة"), T("Valid until", "سارٍ حتى"), T("Mar 2027", "مارس 2027"), 72],
+      ["ZATCA", "lime", T("Zakat certificate", "شهادة الزكاة"), '<bdo dir="ltr">' + v.zk + "</bdo>", T("ZATCA", "هيئة الزكاة والضريبة والجمارك"), T("Valid until", "سارية حتى"), T("Apr 2027", "أبريل 2027"), 80],
+      ["FS", "orange", T("Financial statements", "القوائم المالية"), T("Audited · Financial year 2026", "مدققة · السنة المالية 2026"), T("External auditor", "مراجع خارجي"), T("Next update", "التحديث القادم"), T("FY 2027", "السنة المالية 2027"), 58]
     ];
     return '<div class="dgrid">' + D.map(function (d, i) {
       return '<article class="dcard" tabindex="0" role="button" aria-expanded="false" style="--c:var(--' + d[1] + ");--n:" + i + '">' +
@@ -343,7 +343,7 @@
         '<p class="ev-foot">' + ic("history") + T("14 past contracts · last evaluated Nov 2026", "14 عقدًا سابقًا · آخر تقييم نوفمبر 2026") + "</p>";
     }
     libMain.innerHTML = '<div class="lib-pane' + (anim ? " in" : "") + '">' + h + "</div>";
-    if (vs.tab === 2) setTimeout(function () { var s = $(".drow.scan", libMain); if (s) { s.className = "drow ok"; $(".dst", s).innerHTML = ic("check") + "<span>" + T("Verified · FY 2025", "موثّقة · 2025") + "</span>"; } }, 2200);
+    if (vs.tab === 2) setTimeout(function () { var s = $(".drow.scan", libMain); if (s) { s.className = "drow ok"; $(".dst", s).innerHTML = ic("check") + "<span>" + T("Verified · FY 2026", "موثّقة · السنة المالية 2026") + "</span>"; } }, 2200);
   }
   if (libSide && libMain) {
     libSide.innerHTML = VTABS.map(function (t, i) { return '<button type="button" role="tab" class="it" data-tab="' + i + '">' + ic(t[0]) + t[1] + "</button>"; }).join("");
@@ -401,12 +401,12 @@
         d: T("The request goes to qualified local vendors that match the activity and region. Offers come back side by side.", "يُرسل الطلب لموردين محليين مؤهلين يطابقون النشاط والمنطقة، وتصل العروض جنبًا إلى جنب."),
         a: [T("Vendors matched by activity, region and local content", "مطابقة الموردين بالنشاط والمنطقة والمحتوى المحلي"), T("Offers compared line by line", "مقارنة العروض بندًا بندًا"), T("Committee scoring when the value needs it", "تقييم اللجنة حين تتطلب القيمة ذلك")],
         v: '<div class="vh"><span class="tile c-sky">' + ic("send") + "</span><b>" + T("RFQ sent to 18 matched vendors", "طلب عروض أُرسل إلى 18 موردًا مطابقًا") + '</b><span class="st">' + T("7 offers", "7 عروض") + "</span></div>" +
-          [["07", "#1d5791", T("SAR 88,400", "88,400 ر.س"), 94, 1], ["12", "#0e7c86", T("SAR 91,200", "91,200 ر.س"), 86, 0], ["03", "#c2583a", T("SAR 96,000", "96,000 ر.س"), 79, 0]].map(function (o) {
+          [[T("A", "أ"), "#1d5791", T("SAR 88,400", "88,400 ر.س"), 94, 1], [T("B", "ب"), "#0e7c86", T("SAR 91,200", "91,200 ر.س"), 86, 0], [T("D", "د"), "#c2583a", T("SAR 96,000", "96,000 ر.س"), 79, 0]].map(function (o) {
             return '<div class="offer' + (o[4] ? " best" : "") + '" style="--v:' + o[3] + '"><span class="av" style="background:' + o[1] + '">' + o[0] + "</span><span>" + T("Vendor ", "المورد ") + o[0] + '</span><i></i><b class="mono">' + o[2] + "</b>" + (o[4] ? '<em>' + T("Best value", "الأفضل") + "</em>" : "") + "</div>"; }).join("") },
       { ic: "file-check", c: "pink", n: T("Purchase order", "أمر الشراء"), ab: "PO",
         d: T("The awarded offer becomes PO-2026-0311 and is pushed to your ERP with its budget line.", "يتحول العرض المُرسى إلى أمر الشراء PO-2026-0311 ويُرسل إلى نظام ERP مع بند الميزانية."),
         a: [T("PO built from the awarded offer", "إنشاء أمر الشراء من العرض المُرسى"), T("Sent to SAP, Oracle or Odoo", "إرساله إلى SAP أو Oracle أو Odoo"), T("Supplier notified in VendorHub", "إشعار المورد داخل ڤيندور هب")],
-        v: '<div class="vh"><span class="tile c-pink">' + ic("file-check") + '</span><b dir="ltr">PO-2026-0311</b><span class="st">' + T("Issued", "صادر") + "</span></div>" + row(T("Supplier", "المورد"), T("Vendor 07", "المورد 07")) + row(T("Lines", "البنود"), T("40 × HVAC spare parts", "40 × قطع غيار تكييف")) + row(T("Total", "الإجمالي"), T("SAR 88,400", "88,400 ر.س")) +
+        v: '<div class="vh"><span class="tile c-pink">' + ic("file-check") + '</span><b dir="ltr">PO-2026-0311</b><span class="st">' + T("Issued", "صادر") + "</span></div>" + row(T("Supplier", "المورد"), T("Vendor A", "المورد أ")) + row(T("Lines", "البنود"), T("40 × HVAC spare parts", "40 × قطع غيار تكييف")) + row(T("Total", "الإجمالي"), T("SAR 88,400", "88,400 ر.س")) +
           '<div class="sync"><span class="vh-mk">' + '<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>' + '</span><span class="wire"><i></i></span>' + ERP + '</div><div class="vok">' + ic("check") + T("Synced to your ERP", "تمت المزامنة مع نظام ERP") + "</div>" },
       { ic: "package", c: "lime", n: T("Goods receipt", "الاستلام"), ab: "GRN",
         d: T("The warehouse records 40 of 40 items against the PO lines. Partial deliveries stay open.", "يسجّل المستودع استلام 40 من 40 قطعة على بنود أمر الشراء، والتسليم الجزئي يبقى مفتوحًا."),
@@ -466,8 +466,8 @@
       why: "مرحلة تنفيذ تأخرت أسبوعًا في العقد CT-2026-031.", attn: "أمر التغيير CO-02 يضيف 240,000 ريال وينتظر الموافقة.",
       todo: ["اعتمد CO-02 أو أعده.", "جهّز تجديد العقود الثلاثة المنتهية.", "حدّث المحتوى المحلي للعقد CT-2026-019."] },
     { q: "هل المنافسة T-2026-114 جاهزة للترسية؟", n: "عضو اللجنة", w: "التقييم والترسية", c: "sky", icon: "scale", lead: "العروض الجاهزة للتقييم، والتوصيات التي تنتظر توقيعك.",
-      title: "المنافسة T-2026-114", time: "11:00", k: ["التقييمات", "5 من 5", "جاهزة للتوصية", "up"], k3: [["العروض", "3"], ["الأعلى", "المورد 07"], ["أعلى درجة", "89"]],
-      why: "المورد 07 في المقدمة ماليًا وفنيًا.", attn: "توصية الترسية تنتظر توقيعك.",
+      title: "المنافسة T-2026-114", time: "11:00", k: ["التقييمات", "5 من 5", "جاهزة للتوصية", "up"], k3: [["العروض", "3"], ["الأعلى", "المورد أ"], ["أعلى درجة", "89"]],
+      why: "المورد أ في المقدمة ماليًا وفنيًا.", attn: "توصية الترسية تنتظر توقيعك.",
       todo: ["وقّع توصية الترسية.", "سجّل أي تحفظ في المحضر.", "أعلن النتيجة للمتنافسين."] },
     { q: "هل يوجد جديد لشركتي؟", n: "المورد", w: "الدعوات والوثائق", c: "cyan", icon: "store", lead: "الدعوات التي تناسب نشاطك ومنطقتك، والوثائق التي تحتاج تحديثًا.",
       title: "صندوق المورد", time: "08:30", k: ["دعوات جديدة", "3", "هذا الأسبوع", "up"], k3: [["إبداء اهتمام", "2"], ["طلب معلومات", "1"], ["منافسات", "1"]],
@@ -491,8 +491,8 @@
       why: "One execution phase on CT-2026-031 slipped a week.", attn: "CO-02 adds SAR 240,000 and waits for approval.",
       todo: ["Approve or return CO-02.", "Prepare renewals for the 3 contracts ending.", "Update local content for CT-2026-019."] },
     { q: "Is T-2026-114 ready to award?", n: "Committee member", w: "Scoring and award", c: "sky", icon: "scale", lead: "Offers ready to score and award recommendations waiting for your signature.",
-      title: "Tender T-2026-114", time: "11:00", k: ["Scores in", "5 of 5", "ready to recommend", "up"], k3: [["Offers", "3"], ["Leading", "Vendor 07"], ["Top score", "89"]],
-      why: "Vendor 07 leads on both financial and technical scores.", attn: "The award recommendation needs your signature.",
+      title: "Tender T-2026-114", time: "11:00", k: ["Scores in", "5 of 5", "ready to recommend", "up"], k3: [["Offers", "3"], ["Leading", "Vendor A"], ["Top score", "89"]],
+      why: "Vendor A leads on both financial and technical scores.", attn: "The award recommendation needs your signature.",
       todo: ["Sign the award recommendation.", "Note any dissent in the record.", "Release the result to bidders."] },
     { q: "Anything new for my company?", n: "Supplier", w: "Invitations and documents", c: "cyan", icon: "store", lead: "Invitations that match your activity and region, and documents that need renewing.",
       title: "Supplier inbox", time: "08:30", k: ["New invitations", "3", "this week", "up"], k3: [["EOIs", "2"], ["RFIs", "1"], ["Tenders", "1"]],

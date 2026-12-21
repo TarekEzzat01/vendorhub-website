@@ -1272,3 +1272,16 @@ button.chip:hover { transform: translateY(-1px); border-color: var(--line-2); }
 #faq .h2 { max-width: none; }
 @media (min-width: 761px) { #faq .h2 { white-space: nowrap; } }
 .bcol:not(:first-child):not(:last-child) .trk::before { left: auto; right: auto; inset-inline-start: -14px; inset-inline-end: 86%; }
+
+/* Round 5 (Tarek, 21 Dec) */
+.badge .nca { width: 40px; height: 40px; flex: none; border-radius: 10px; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 6px 14px -6px rgba(0, 0, 0, 0.5); }
+.badge .nca img { width: 30px; height: 34px; object-fit: contain; }
+.badge b, .badge small { white-space: nowrap; }
+.lib-watch .eoi-h { margin-top: 10px; font: 600 12.5px/1.35 var(--f-head); letter-spacing: -0.01em; white-space: nowrap; }
+#libMain .chips { flex-wrap: wrap; overflow: visible; gap: 6px; padding-bottom: 0; }
+#libMain button.chip, #libMain .chip { height: 34px; font-size: 12.5px; gap: 6px; padding: 0 12px 0 4px; }
+#libMain .chip .av { width: 26px; height: 26px; font-size: 9px; }
+#libMain .chip.more { padding: 0 12px; }
+@media (min-width: 1101px) { .lib { grid-template-columns: 180px 1fr 330px; } }
+@media (max-width: 760px) { .badge b, .badge small { white-space: normal; } .lib-watch .eoi-h { white-space: normal; } }
+@media (max-width: 760px) { #libMain .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; } }

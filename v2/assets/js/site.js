@@ -293,11 +293,11 @@
     { ab: "LG", bg: "#2c6e57", ic: "truck", n: T("Logistics", "الخدمات اللوجستية"), cnt: "520", no: T("E", "هـ"), city: T("Jeddah", "جدة"), cr: "1112 •••• 63", zk: "3038 •••• 80", lc: 66, sc: [86, 91, 95, 85] },
     { ab: "SP", bg: "#8a6d12", ic: "package", n: T("Supplies", "التوريدات"), cnt: "1,980", no: T("F", "و"), city: T("Riyadh", "الرياض"), cr: "1115 •••• 35", zk: "3054 •••• 52", lc: 74, sc: [84, 89, 93, 86] }
   ];
-  var VTABS = [["users", T("Vendors", "الموردون")], ["layers", T("Categories", "التصنيفات")], ["file-check", T("Documents", "الوثائق")], ["badge-check", T("Evaluations", "التقييمات")]];
-  var vs = { tab: 0, cat: 0 }, libSide = $("#libSide"), libMain = $("#libMain");
+  var VTABS = [["layers", T("Categories", "التصنيفات")], ["users", T("Vendors", "الموردون")], ["file-check", T("Documents", "الوثائق")], ["badge-check", T("Evaluations", "التقييمات")]];
+  var vs = { tab: 0, cat: 0, hint: true }, libSide = $("#libSide"), libMain = $("#libMain");
   function sheet(tag, c) { return '<span class="sheet" style="--c:var(--' + c + ')"><span class="fold"></span><em>' + tag + "</em><i></i><i></i><i></i></span>"; }
   function vbar(v) {
-    return '<div class="lib-bar"><div class="who"><span class="av" style="background:' + v.bg + '">' + v.no + "</span><div><b>" + T("Vendor ", "المورد ") + v.no + "</b><small>" + esc(v.n) + " · " + esc(v.city) + " · " + T("Etimad registered", "مسجّل في اعتماد") + '</small></div></div><span class="watch-btn">' + T("Shortlisted", "في القائمة المختصرة") + "</span></div>";
+    return '<div class="lib-bar"><div class="who"><span class="av" style="background:' + v.bg + '">' + v.no + "</span><div><b>" + T("Vendor ", "المورد ") + v.no + "</b><small>" + esc(v.n) + " · " + esc(v.city) + " · " + T("Etimad registered", "مسجّل في اعتماد") + '</small></div></div></div>';
   }
   function vDocs(v) {
     var D = [
@@ -315,14 +315,14 @@
     }).join("") + "</div>";
   }
   function vChips() {
-    return '<div class="chips" role="group" aria-label="' + T("Filter vendors by category", "تصفية الموردين حسب التصنيف") + '">' + VCATS.slice(0, 5).map(function (c, i) { return '<button type="button" class="chip' + (i === vs.cat ? " on" : "") + '" data-cat="' + i + '" aria-pressed="' + (i === vs.cat) + '"><span class="av" style="background:' + c.bg + '">' + ic(c.ic) + "</span>" + esc(c.n) + "</button>"; }).join("") + '<span class="chip more">' + T("+7,000 vendors", "+7,000 مورد") + "</span></div>";
+    return '<div class="chips" role="group" aria-label="' + T("Pick a vendor", "اختر موردًا") + '">' + VCATS.map(function (c, i) { return '<button type="button" class="chip vchip' + (i === vs.cat ? " on" : "") + '" data-cat="' + i + '" aria-pressed="' + (i === vs.cat) + '"><span class="dot" style="background:' + c.bg + '"></span>' + T("Vendor ", "المورد ") + c.no + "</button>"; }).join("") + '<span class="chip more">' + T("+7,000 vendors", "+7,000 مورد") + "</span></div>";
   }
   function vRender(anim) {
     var v = VCATS[vs.cat], h = "";
     $$(".it", libSide).forEach(function (b, j) { b.classList.toggle("on", j === vs.tab); b.setAttribute("aria-selected", String(j === vs.tab)); });
-    if (vs.tab === 0) h = vChips() + vbar(v) + vDocs(v);
-    if (vs.tab === 1) h = '<p class="lib-h">' + T("Pick a category to see its vendors", "اختر تصنيفًا لترى موردِيه") + '</p><div class="cgrid">' + VCATS.map(function (c, i) {
-      return '<button type="button" class="ctile" data-cat="' + i + '" style="--bg:' + c.bg + '"><span class="ci">' + ic(c.ic) + "</span><b>" + esc(c.n) + '</b><small><span class="mono">' + c.cnt + "</span> " + T("qualified vendors", "مورد مؤهل") + "</small>" + ic("arrow-right", "go") + "</button>";
+    if (vs.tab === 1) h = vChips() + vbar(v) + vDocs(v);
+    if (vs.tab === 0) h = '<p class="lib-h">' + T("Pick a category to see its vendors", "اختر تصنيفًا لترى موردِيه") + '</p><div class="cgrid">' + VCATS.map(function (c, i) {
+      return '<button type="button" class="ctile' + (i === 0 && vs.hint ? " hint" : "") + '" data-cat="' + i + '" style="--bg:' + c.bg + '">' + (i === 0 && vs.hint ? '<span class="tap">' + ic("mouse-pointer-click") + T("Click to see its vendors", "اضغط لترى موردِيه") + "</span>" : "") + '<span class="ci">' + ic(c.ic) + "</span><b>" + esc(c.n) + '</b><small><span class="mono">' + c.cnt + "</span> " + T("qualified vendors", "مورد مؤهل") + "</small>" + ic("arrow-right", "go") + "</button>";
     }).join("") + "</div>";
     if (vs.tab === 2) {
       var R = [["CR", "sky", T("Commercial registration", "السجل التجاري"), T("Ministry of Commerce", "وزارة التجارة"), "ok", T("Valid · Mar 2027", "سارٍ · مارس 2027")],
@@ -331,7 +331,7 @@
         ["GOSI", "orange", T("GOSI certificate", "شهادة التأمينات الاجتماعية"), "GOSI", "warn", T("Expires in 9 days", "تنتهي خلال 9 أيام")],
         ["HRSD", "pink", T("Saudization (Nitaqat)", "شهادة السعودة (نطاقات)"), T("Ministry of HR", "وزارة الموارد البشرية"), "ok", T("Valid", "سارية")],
         ["FS", "sun", T("Audited financial statements", "القوائم المالية المدققة"), T("External auditor", "مراجع خارجي"), "scan", T("Checking upload…", "جارٍ فحص الملف…")]];
-      h = '<p class="lib-h">' + T("Vendor ", "المورد ") + v.no + " · " + T("documents on file", "الوثائق المرفوعة") + '</p><div class="dlist">' + R.map(function (r, i) {
+      h = '<p class="lib-h"><b>' + T("Prerequisite documents", "وثائق التأهيل المسبق") + "</b> · " + T("Vendor ", "المورد ") + v.no + " · " + T("checked before any invitation", "تُفحص قبل أي دعوة") + '</p><div class="dlist">' + R.map(function (r, i) {
         return '<button type="button" class="drow ' + r[4] + '" style="--n:' + i + '">' + sheet(r[0], r[1]) + '<span class="dn"><b>' + r[2] + "</b><small>" + r[3] + '</small></span><span class="dst">' + (r[4] === "warn" ? ic("triangle-alert") : r[4] === "scan" ? '<span class="spin"></span>' : ic("check")) + "<span>" + r[5] + '</span></span><span class="dx">' + T("Checked against the issuer · alert 30 days before expiry", "مُطابقة مع الجهة المصدرة · تنبيه قبل الانتهاء بـ 30 يومًا") + "</span></button>";
       }).join("") + "</div>";
     }
@@ -347,9 +347,9 @@
   }
   if (libSide && libMain) {
     libSide.innerHTML = VTABS.map(function (t, i) { return '<button type="button" role="tab" class="it" data-tab="' + i + '">' + ic(t[0]) + t[1] + "</button>"; }).join("");
-    libSide.addEventListener("click", function (e) { var b = e.target.closest(".it"); if (!b) return; vs.tab = +b.getAttribute("data-tab"); vRender(true); });
+    libSide.addEventListener("click", function (e) { var b = e.target.closest(".it"); if (!b) return; vs.tab = +b.getAttribute("data-tab"); if (vs.tab) vs.hint = false; vRender(true); });
     libMain.addEventListener("click", function (e) {
-      var c = e.target.closest("[data-cat]"); if (c) { vs.cat = +c.getAttribute("data-cat"); vs.tab = 0; vRender(true); return; }
+      var c = e.target.closest("[data-cat]"); if (c) { vs.cat = +c.getAttribute("data-cat"); vs.tab = 1; vs.hint = false; vRender(true); return; }
       var d = e.target.closest(".dcard, .drow"); if (d) { var o = d.classList.toggle("open"); d.setAttribute("aria-expanded", String(o)); }
     });
     libMain.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("dcard")) { e.preventDefault(); e.target.click(); } });
